@@ -28,10 +28,15 @@ const TEXTOS: Record<Variante, string> = {
 }
 
 // Cores exatas da tabela das diretrizes.
-const TEMAS: Record<Tema, { fundo: string; borda: string | null; texto: string }> = {
-  light: { fundo: "#FFFFFF", borda: "#747775", texto: "#1F1F1F" },
-  dark: { fundo: "#131314", borda: "#8E918F", texto: "#E3E3E3" },
-  neutral: { fundo: "#F2F2F2", borda: null, texto: "#1F1F1F" },
+//
+// `logo` aponta para arquivos diferentes de propósito: as diretrizes dizem
+// que o "G" não pode ter tamanho nem cor alterados e deve aparecer sobre
+// fundo branco. No tema escuro, portanto, não serve o "G" solto — tem de
+// ser a variante do bundle que já traz o ladrilho branco atrás dele.
+const TEMAS: Record<Tema, { fundo: string; borda: string | null; texto: string; logo: string }> = {
+  light: { fundo: "#FFFFFF", borda: "#747775", texto: "#1F1F1F", logo: "/google-logo.svg" },
+  dark: { fundo: "#131314", borda: "#8E918F", texto: "#E3E3E3", logo: "/google-logo-dark.svg" },
+  neutral: { fundo: "#F2F2F2", borda: null, texto: "#1F1F1F", logo: "/google-logo.svg" },
 }
 
 interface GoogleSignInButtonProps {
@@ -87,7 +92,10 @@ export function GoogleSignInButton({
         // 12px depois do texto.
         paddingLeft: 12,
         paddingRight: 12,
-        fontFamily: '"Google Sans", "Google Sans Text", Roboto, Inter, system-ui, sans-serif',
+        // A página em inglês pede Google Sans Medium 14/20; a em português,
+        // Roboto Medium 14/20. Mantemos as duas na pilha, nessa ordem, com a
+        // fonte do site como último recurso.
+        fontFamily: '"Google Sans", Roboto, Inter, system-ui, sans-serif',
         fontSize: 14,
         lineHeight: "20px",
         fontWeight: 500,
@@ -95,7 +103,7 @@ export function GoogleSignInButton({
     >
       {!logoFalhou && (
         <img
-          src="/google-logo.svg"
+          src={cores.logo}
           alt=""
           aria-hidden="true"
           width={18}
