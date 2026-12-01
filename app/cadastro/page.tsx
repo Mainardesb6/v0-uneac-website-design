@@ -12,6 +12,7 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { useAuth } from "@/lib/auth-context"
 import { useToast } from "@/hooks/use-toast"
+import { GoogleSignInButton, SeparadorOu } from "@/components/google-sign-in-button"
 import { Loader2, User, Mail, Lock, Phone, CreditCard } from "lucide-react"
 
 export default function CadastroPage() {
@@ -19,8 +20,6 @@ export default function CadastroPage() {
     name: "",
     email: "",
     password: "",
-    cpf: "",
-    phone: "",
   })
   const [error, setError] = useState("")
   const { register, isLoading } = useAuth()
@@ -42,24 +41,8 @@ export default function CadastroPage() {
       return
     }
 
-    if (formData.cpf && formData.cpf.replace(/\D/g, "").length !== 11) {
-      setError("CPF inválido. Deve conter 11 dígitos.")
-      return
-    }
-
-    if (formData.phone && formData.phone.replace(/\D/g, "").length < 10) {
-      setError("Telefone inválido. Deve conter pelo menos 10 dígitos.")
-      return
-    }
-
     try {
-      const registeredUser = await register(
-        formData.name,
-        formData.email,
-        formData.password,
-        formData.cpf || "",
-        formData.phone || "",
-      )
+      const registeredUser = await register(formData.name, formData.email, formData.password)
 
       if (registeredUser) {
         toast({
@@ -70,7 +53,7 @@ export default function CadastroPage() {
 
         // Show success message on the page
         setError("")
-        setFormData({ name: "", email: "", password: "", cpf: "", phone: "" })
+        setFormData({ name: "", email: "", password: "" })
 
         // Redirect to login after 3 seconds
         setTimeout(() => {
@@ -85,20 +68,13 @@ export default function CadastroPage() {
           description: "Este e-mail já está em uso. Tente fazer login ou use outro e-mail.",
           variant: "destructive",
         })
-      } else if (err.message === "CPF_EXISTS") {
-        setError("Este CPF já está cadastrado. Cada CPF pode ter apenas uma conta.")
-        toast({
-          title: "CPF já cadastrado",
-          description: "Este CPF já está em uso. Cada CPF pode ter apenas uma conta.",
-          variant: "destructive",
-        })
       } else {
         const errorMessage = err.message || ""
         if (errorMessage.includes("row-level security policy") || errorMessage.includes("violates")) {
-          setError("Este CPF ou e-mail já está cadastrado. Cada CPF e e-mail pode ter apenas uma conta.")
+          setError("Este e-mail já está cadastrado. Tente fazer login.")
           toast({
-            title: "Dados já cadastrados",
-            description: "Este CPF ou e-mail já está em uso. Tente fazer login ou use outros dados.",
+            title: "E-mail já cadastrado",
+            description: "Este e-mail já está em uso. Tente fazer login.",
             variant: "destructive",
           })
         } else {
@@ -129,6 +105,10 @@ export default function CadastroPage() {
               <CardDescription>Preencha os dados abaixo para criar sua conta</CardDescription>
             </CardHeader>
             <CardContent>
+              {/* Caminho mais curto: o Google traz nome e e-mail já verificados. */}
+              <GoogleSignInButton next="/minha-conta" label="Cadastrar com o Google" />
+              <SeparadorOu />
+
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="name">Nome Completo *</Label>
@@ -179,51 +159,7 @@ export default function CadastroPage() {
                   </div>
                 </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="cpf">CPF *</Label>
-                  <div className="relative">
-                    <CreditCard className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      id="cpf"
-                      type="text"
-                      placeholder="000.000.000-00"
-                      value={formData.cpf}
-                      onChange={(e) => {
-                        const value = e.target.value.replace(/\D/g, "")
-                        const formatted = value
-                          .replace(/(\d{3})(\d)/, "$1.$2")
-                          .replace(/(\d{3})(\d)/, "$1.$2")
-                          .replace(/(\d{3})(\d{1,2})$/, "$1-$2")
-                        setFormData((prev) => ({ ...prev, cpf: formatted }))
-                      }}
-                      className="pl-10"
-                      maxLength={14}
-                    />
-                  </div>
-                </div>
 
-                <div className="space-y-2">
-                  <Label htmlFor="phone">Telefone *</Label>
-                  <div className="relative">
-                    <Phone className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      id="phone"
-                      type="tel"
-                      placeholder="(00) 00000-0000"
-                      value={formData.phone}
-                      onChange={(e) => {
-                        const value = e.target.value.replace(/\D/g, "")
-                        const formatted = value
-                          .replace(/(\d{2})(\d)/, "($1) $2")
-                          .replace(/(\d{5})(\d)/, "$1-$2")
-                          .replace(/(-\d{4})\d+?$/, "$1")
-                        setFormData((prev) => ({ ...prev, phone: formatted }))
-                      }}
-                      className="pl-10"
-                      maxLength={15}
-                    />
-                  </div>
-                </div>
 
                 {error && (
                   <div className="bg-destructive/10 text-destructive text-sm p-3 rounded-md border border-destructive/20">
