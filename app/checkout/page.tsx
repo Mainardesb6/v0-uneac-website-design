@@ -364,7 +364,7 @@ export default function CheckoutPage() {
                       <CardDescription>Entre com seu email e senha</CardDescription>
                     </CardHeader>
                     <CardContent>
-                      <GoogleSignInButton next="/checkout" label="Entrar com o Google" />
+                      <GoogleSignInButton next="/checkout" variante="entrar" />
                       <SeparadorOu />
 
                       <form onSubmit={handleLogin} className="space-y-4">

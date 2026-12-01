@@ -106,7 +106,7 @@ export default function CadastroPage() {
             </CardHeader>
             <CardContent>
               {/* Caminho mais curto: o Google traz nome e e-mail já verificados. */}
-              <GoogleSignInButton next="/minha-conta" label="Cadastrar com o Google" />
+              <GoogleSignInButton next="/minha-conta" variante="cadastrar" />
               <SeparadorOu />
 
               <form onSubmit={handleSubmit} className="space-y-4">
