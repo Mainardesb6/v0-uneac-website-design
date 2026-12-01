@@ -12,6 +12,7 @@ import jsPDF from "jspdf"
 import autoTable from "jspdf-autotable"
 import Link from "next/link"
 import { getOrdersWithProfiles } from "../actions"
+import { formatBRL } from "@/lib/format"
 
 interface OrderItem {
   id: number
@@ -132,7 +133,7 @@ export default function AdminRelatóriosPage() {
       // Total Revenue
       doc.setFontSize(12)
       doc.setFont(undefined, "bold")
-      doc.text(`Receita Total: R$ ${totalRevenue.toFixed(2)}`, 14, statsY + 28)
+      doc.text(`Receita Total: ${formatBRL(totalRevenue)}`, 14, statsY + 28)
       doc.setFont(undefined, "normal")
 
       // Orders Table
@@ -144,7 +145,7 @@ export default function AdminRelatóriosPage() {
         order.customer.name,
         new Date(order.created_at).toLocaleDateString("pt-BR"),
         order.status,
-        `R$ ${order.total.toFixed(2)}`,
+        formatBRL(order.total),
       ])
 
       autoTable(doc, {
@@ -262,7 +263,7 @@ export default function AdminRelatóriosPage() {
           <Card>
             <CardHeader className="pb-3">
               <CardDescription>Receita Total</CardDescription>
-              <CardTitle className="text-2xl">R$ {totalRevenue.toFixed(2)}</CardTitle>
+              <CardTitle className="text-2xl">{formatBRL(totalRevenue)}</CardTitle>
             </CardHeader>
           </Card>
         </div>

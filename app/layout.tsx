@@ -22,11 +22,54 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 })
 
+const SITE_URL = "https://www.cursosuneac.com.br"
+
+const TITULO_PADRAO = "Cursos de Extensão Online com Certificado | UNEAC"
+const DESCRICAO_PADRAO =
+  "Cursos de extensão online de 40 a 100 horas para professores e profissionais da saúde. " +
+  "Certificado emitido por instituição de ensino superior credenciada pelo MEC. A partir de R$ 95."
+
 export const metadata: Metadata = {
-  title: "CURSOS UNEAC",
-  description:
-    "Transforme sua carreira com nossos cursos de especialização online nas áreas de Educação, Saúde e Letras.",
-  generator: "v0.app",
+  // Base obrigatória para o Next montar URLs absolutas nas tags Open Graph.
+  // Sem ela, as imagens saem com caminho relativo e o WhatsApp não carrega.
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: TITULO_PADRAO,
+    // Páginas que definirem seu próprio título entram aqui: "Fulano | UNEAC".
+    template: "%s | UNEAC",
+  },
+  description: DESCRICAO_PADRAO,
+  applicationName: "UNEAC",
+  // Evita que www e não-www sejam tratados como conteúdo duplicado.
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    url: SITE_URL,
+    siteName: "UNEAC",
+    title: TITULO_PADRAO,
+    description: DESCRICAO_PADRAO,
+    images: [
+      {
+        url: "/og-uneac.jpg",
+        width: 1200,
+        height: 630,
+        alt: "UNEAC — cursos de extensão online com certificado",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: TITULO_PADRAO,
+    description: DESCRICAO_PADRAO,
+    images: ["/og-uneac.jpg"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",

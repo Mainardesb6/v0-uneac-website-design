@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { X, ShoppingCart, Trash2 } from "lucide-react"
 import { useCart } from "@/lib/cart-context"
 import Link from "next/link"
+import { formatBRL } from "@/lib/format"
 
 interface CartSidebarProps {
   isOpen: boolean
@@ -57,7 +58,7 @@ export function CartSidebar({ isOpen, onClose }: CartSidebarProps) {
                         <span className="bg-secondary px-2 py-1 rounded">{item.category}</span>
                         <span>{item.hours} horas</span>
                       </div>
-                      <div className="text-lg font-bold text-primary">R$ {item.price.toFixed(2)}</div>
+                      <div className="text-lg font-bold text-primary">{formatBRL(item.price)}</div>
                     </div>
                     <Button
                       variant="ghost"
@@ -82,7 +83,7 @@ export function CartSidebar({ isOpen, onClose }: CartSidebarProps) {
                 {state.itemCount} {state.itemCount === 1 ? "item" : "itens"}
               </span>
               <div className="text-right">
-                <div className="text-lg font-bold text-primary">R$ {state.total.toFixed(2)}</div>
+                <div className="text-lg font-bold text-primary">{formatBRL(state.total)}</div>
                 <div className="text-xs text-muted-foreground">Total</div>
               </div>
             </div>

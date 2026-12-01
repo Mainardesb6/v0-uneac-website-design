@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -36,13 +37,22 @@ export function CourseGrid({ category }: CourseGridProps) {
     <section className="py-16">
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCourses.map((course) => (
+          {filteredCourses.map((course, index) => (
             <Card key={course.id} className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-              <div className={`overflow-hidden rounded-t-lg ${hasCustomHourOptions(course) ? 'aspect-square bg-muted/20' : 'aspect-video'}`}>
-                <img
+              <div className={`relative overflow-hidden rounded-t-lg ${hasCustomHourOptions(course) ? 'aspect-square bg-muted/20' : 'aspect-video'}`}>
+                <Image
                   src={course.image || "/placeholder.svg"}
                   alt={course.title}
-                  className={`w-full h-full group-hover:scale-105 transition-transform duration-300 ${hasCustomHourOptions(course) ? 'object-contain' : 'object-cover'}`}
+                  fill
+                  // O card ocupa 1 coluna no mobile, 1/2 no tablet e 1/3 no
+                  // desktop. Sem `sizes` o Next assume 100vw e baixa a maior
+                  // variante possível para cada card.
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  // O next/image já usa loading="lazy" por padrão: as ~87
+                  // imagens do catálogo passam a carregar conforme o usuário
+                  // rola. Só as 3 primeiras, visíveis de cara, têm prioridade.
+                  priority={index < 3}
+                  className={`group-hover:scale-105 transition-transform duration-300 ${hasCustomHourOptions(course) ? 'object-contain' : 'object-cover'}`}
                 />
               </div>
 

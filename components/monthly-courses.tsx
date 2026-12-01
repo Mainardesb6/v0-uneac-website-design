@@ -149,7 +149,9 @@ export function MonthlyCourses() {
       </div>
 
       <div className="mt-8 text-center">
-        <p className="text-sm text-muted-foreground">✨ Todos os cursos são reconhecidos pelo MEC</p>
+        <p className="text-sm text-muted-foreground">
+          ✨ Certificado emitido por instituição de ensino superior credenciada pelo MEC
+        </p>
       </div>
     </div>
   )

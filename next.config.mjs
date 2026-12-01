@@ -7,7 +7,15 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    // `unoptimized: true` desligava o otimizador do Next: as imagens eram
+    // servidas no tamanho original (1024x1024, ~340 KB cada) mesmo quando
+    // exibidas em 393x221. Na Vercel a otimização é nativa — com ela ligada,
+    // o Next redimensiona, converte para AVIF/WebP e faz cache na borda.
+    formats: ["image/avif", "image/webp"],
+    // Larguras efetivamente usadas pelos cards e pelo hero do curso.
+    imageSizes: [96, 128, 256, 384],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   async headers() {
     return [

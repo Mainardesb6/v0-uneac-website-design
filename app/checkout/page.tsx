@@ -14,6 +14,7 @@ import { useCart } from "@/lib/cart-context"
 import { useOrders } from "@/lib/orders-context"
 import { useToast } from "@/hooks/use-toast"
 import { Loader2, User, Mail, Lock, ShoppingCart, Phone, CreditCard } from "lucide-react"
+import { formatBRL } from "@/lib/format"
 
 export default function CheckoutPage() {
   const [loginData, setLoginData] = useState({ email: "", password: "" })
@@ -205,7 +206,7 @@ export default function CheckoutPage() {
                         </div>
                       </div>
                       <div className="text-right">
-                        <div className="font-semibold text-primary">R$ {item.price.toFixed(2)}</div>
+                        <div className="font-semibold text-primary">{formatBRL(item.price)}</div>
                       </div>
                     </div>
                   ))}
@@ -216,7 +217,7 @@ export default function CheckoutPage() {
                         {cartState.itemCount} {cartState.itemCount === 1 ? "item" : "itens"}
                       </span>
                       <div className="text-right">
-                        <div className="text-xl font-bold text-primary">R$ {cartState.total.toFixed(2)}</div>
+                        <div className="text-xl font-bold text-primary">{formatBRL(cartState.total)}</div>
                         <div className="text-xs text-muted-foreground">Total</div>
                       </div>
                     </div>
