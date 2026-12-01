@@ -13,6 +13,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { Search, Eye, RefreshCw, FileText } from "lucide-react"
 import { getOrdersWithProfiles } from "../actions"
 import Link from "next/link"
+import { formatBRL } from "@/lib/format"
 
 interface OrderItem {
   id: number
@@ -275,7 +276,7 @@ export default function AdminPedidosPage() {
                         </div>
                       </TableCell>
                       <TableCell>{new Date(order.created_at).toLocaleDateString("pt-BR")}</TableCell>
-                      <TableCell>R$ {order.total.toFixed(2)}</TableCell>
+                      <TableCell>{formatBRL(order.total)}</TableCell>
                       <TableCell>{getStatusBadge(order.status)}</TableCell>
                       <TableCell>
                         <div className="flex gap-2">
@@ -346,7 +347,7 @@ export default function AdminPedidosPage() {
                             {item.category} • {item.hours}h
                           </p>
                         </div>
-                        <p className="font-semibold">R$ {item.price.toFixed(2)}</p>
+                        <p className="font-semibold">{formatBRL(item.price)}</p>
                       </div>
                     ))}
                   </div>
@@ -354,7 +355,7 @@ export default function AdminPedidosPage() {
 
                 <div className="flex justify-between items-center pt-4 border-t">
                   <span className="font-semibold">Total</span>
-                  <span className="text-2xl font-bold">R$ {selectedOrder.total.toFixed(2)}</span>
+                  <span className="text-2xl font-bold">{formatBRL(selectedOrder.total)}</span>
                 </div>
 
                 <Button onClick={() => setSelectedOrder(null)} className="w-full">

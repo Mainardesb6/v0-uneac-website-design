@@ -12,8 +12,8 @@ export default function CursosMensaisPage() {
           <div className="container mx-auto px-4">
             <h1 className="text-4xl md:text-5xl font-bold text-foreground text-center mb-4">Cursos Mensais</h1>
             <p className="text-lg text-muted-foreground text-center max-w-3xl mx-auto mb-2">
-              Cursos especiais com datas programadas, todos reconhecidos pelo MEC e pensados para enriquecer sua
-              formação!
+              Cursos especiais com datas programadas, com certificado emitido por instituição de ensino superior
+              credenciada pelo MEC e pensados para enriquecer sua formação!
             </p>
             <p className="text-sm text-muted-foreground text-center">
               Entre em contato pelo WhatsApp para garantir sua vaga

@@ -12,6 +12,7 @@ import { useAuth } from "@/lib/auth-context"
 import { useOrders } from "@/lib/orders-context"
 import { User, Package, Calendar, ShoppingCart, MessageCircle, Loader2 } from "lucide-react"
 import { CartItem } from "@/lib/cart-context"
+import { formatBRL } from "@/lib/format"
 
 export default function MyAccountPage() {
   const { user, isLoading: authLoading, logout } = useAuth()
@@ -196,7 +197,7 @@ export default function MyAccountPage() {
                             </div>
                             <div className="text-right">
                               <Badge variant={getStatusColor(order.status)}>{order.status}</Badge>
-                              <div className="text-lg font-bold text-primary mt-1">R$ {order.total.toFixed(2)}</div>
+                              <div className="text-lg font-bold text-primary mt-1">{formatBRL(order.total)}</div>
                             </div>
                           </div>
 
@@ -207,7 +208,7 @@ export default function MyAccountPage() {
                                   <span className="font-medium">{item.title}</span>
                                   <span className="text-muted-foreground ml-2">({item.hours}h)</span>
                                 </div>
-                                <span className="font-medium">R$ {item.price.toFixed(2)}</span>
+                                <span className="font-medium">{formatBRL(item.price)}</span>
                               </div>
                             ))}
                           </div>

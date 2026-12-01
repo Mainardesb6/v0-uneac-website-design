@@ -12,6 +12,7 @@ import { useOrders } from "@/lib/orders-context"
 import { useAuth } from "@/lib/auth-context"
 import { CheckCircle, MessageCircle, Calendar, CreditCard, Package } from "lucide-react"
 import type { Order } from "@/lib/orders-context"
+import { formatBRL } from "@/lib/format"
 
 export default function OrderPage({ params }: { params: { id: string } }) {
   const { orders } = useOrders()
@@ -111,7 +112,7 @@ export default function OrderPage({ params }: { params: { id: string } }) {
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="font-semibold text-primary">R$ {item.price.toFixed(2)}</div>
+                      <div className="font-semibold text-primary">{formatBRL(item.price)}</div>
                     </div>
                   </div>
                 ))}
@@ -124,7 +125,7 @@ export default function OrderPage({ params }: { params: { id: string } }) {
                     {order.items.length} {order.items.length === 1 ? "item" : "itens"}
                   </span>
                   <div className="text-right">
-                    <div className="text-2xl font-bold text-primary">R$ {order.total.toFixed(2)}</div>
+                    <div className="text-2xl font-bold text-primary">{formatBRL(order.total)}</div>
                     <div className="text-xs text-muted-foreground">Total</div>
                   </div>
                 </div>

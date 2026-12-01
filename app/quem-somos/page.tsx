@@ -87,12 +87,12 @@ export default function QuemSomosPage() {
                   <div className="flex items-center space-x-3">
                     <MapPin className="h-5 w-5 text-primary" />
                     <span className="text-muted-foreground">
-                      Avenida Getúlio Vargas, 750 - Centro, Jacarezinho - PR
+                      Avenida Getúlio Vargas, 785 - Centro, Jacarezinho - PR
                     </span>
                   </div>
                   <div className="flex items-center space-x-3">
                     <Phone className="h-5 w-5 text-primary" />
-                    <span className="text-muted-foreground">(043) 9 9643-0458</span>
+                    <span className="text-muted-foreground">(43) 99643-0458</span>
                   </div>
                 </div>
                 <p className="text-muted-foreground mt-4">
