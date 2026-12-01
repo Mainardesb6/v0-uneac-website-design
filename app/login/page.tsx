@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { GoogleSignInButton, SeparadorOu } from "@/components/google-sign-in-button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Header } from "@/components/header"
@@ -85,6 +86,10 @@ export default function LoginPage() {
               <CardDescription>Entre com seu email e senha</CardDescription>
             </CardHeader>
             <CardContent>
+              {/* Primeiro o Google: é o caminho que não depende de e-mail. */}
+              <GoogleSignInButton next="/minha-conta" label="Entrar com o Google" />
+              <SeparadorOu />
+
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="email">E-mail</Label>

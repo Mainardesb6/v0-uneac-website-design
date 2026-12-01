@@ -1,7 +1,17 @@
+import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
-import { CourseGrid } from "@/components/course-grid"
+import { CourseCatalog } from "@/components/course-catalog"
+import { courses } from "@/lib/courses-data"
+
+export const metadata: Metadata = {
+  title: `${courses.length} Cursos de Extensão Online | Educação, Saúde e Letras`,
+  description:
+    `Catálogo com ${courses.length} cursos de extensão online de 40 a 100 horas. ` +
+    "Busque por tema ou filtre por área. Certificado emitido por instituição credenciada pelo MEC.",
+  alternates: { canonical: "/cursos" },
+}
 
 export default function CursosPage() {
   return (
@@ -12,11 +22,11 @@ export default function CursosPage() {
           <div className="container mx-auto px-4">
             <h1 className="text-3xl md:text-4xl font-bold text-foreground text-center mb-4">Todos os Cursos</h1>
             <p className="text-lg text-muted-foreground text-center max-w-2xl mx-auto">
-              Explore nossa ampla gama de cursos de extensão nas áreas de Educação, Saúde e Letras
+              {courses.length} cursos de extensão para você escolher. Busque por tema ou filtre pela sua área.
             </p>
           </div>
         </div>
-        <CourseGrid />
+        <CourseCatalog />
       </main>
       <Footer />
       <WhatsAppFloat />
