@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -8,6 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Clock, Monitor, CheckCircle, ShoppingCart, Award, TrendingUp, BookOpen, Briefcase } from "lucide-react"
 import { useCart } from "@/lib/cart-context"
 import { useToast } from "@/hooks/use-toast"
+import { formatBRL } from "@/lib/format"
 
 interface HourOption {
   hours: number
@@ -108,7 +110,7 @@ export function CourseDetail({ course }: CourseDetailProps) {
                             />
                             <span className="text-sm font-medium">{option.hours} horas</span>
                           </div>
-                          <span className="text-sm font-semibold text-primary">R$ {option.price.toFixed(2)}</span>
+                          <span className="text-sm font-semibold text-primary">{formatBRL(option.price)}</span>
                         </label>
                       ))}
                     </div>
@@ -116,7 +118,7 @@ export function CourseDetail({ course }: CourseDetailProps) {
                 ) : null}
 
                 <div className="text-center space-y-2 pt-4 border-t">
-                  <div className="text-2xl font-bold text-primary">R$ {selectedHours.price.toFixed(2)}</div>
+                  <div className="text-2xl font-bold text-primary">{formatBRL(selectedHours.price)}</div>
                   <div className="text-sm text-muted-foreground">Certificado de {selectedHours.hours} horas</div>
                 </div>
 
@@ -184,8 +186,15 @@ export function CourseDetail({ course }: CourseDetailProps) {
         {/* Right Column - Course Content */}
         <div className="lg:col-span-2 space-y-8">
           {/* Course Image */}
-          <div className="overflow-hidden rounded-lg bg-muted/20">
-            <img src={course.image || "/placeholder.svg"} alt={course.title} className="w-full h-auto object-contain" />
+          <div className="relative aspect-square overflow-hidden rounded-lg bg-muted/20">
+            <Image
+              src={course.image || "/placeholder.svg"}
+              alt={course.title}
+              fill
+              sizes="(max-width: 1024px) 100vw, 66vw"
+              priority
+              className="object-contain"
+            />
           </div>
 
           {/* About the Course */}

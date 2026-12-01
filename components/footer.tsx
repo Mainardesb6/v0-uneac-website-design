@@ -1,3 +1,4 @@
+import Image from "next/image"
 import Link from "next/link"
 import { Instagram, Facebook, Youtube, MapPin, Mail } from "lucide-react"
 
@@ -9,11 +10,11 @@ export function Footer() {
           {/* Column 1: Logo and Address */}
           <div className="space-y-4">
             <Link href="/" className="inline-block">
-              <img
-                src="https://lh3.googleusercontent.com/p/AF1QipPjHVKGYQGOK6_8kJX89eeEf7oealZOQ4obX8Yj=s1360-w1360-h1020"
-                alt="UNEAC"
-                className="h-10 w-auto"
-              />
+              {/* Estava apontando para uma URL do lh3.googleusercontent.com:
+                  link externo fora do nosso controle, que some se a foto for
+                  removida do perfil do Google. Agora usa o arquivo local, o
+                  mesmo do cabeçalho. */}
+              <Image src="/images/uneac-logo.jpg" alt="UNEAC" width={120} height={40} className="h-10 w-auto" />
             </Link>
             <div className="flex items-start space-x-2">
               <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />

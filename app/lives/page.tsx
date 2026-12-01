@@ -1,3 +1,4 @@
+import Image from "next/image"
 import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
@@ -17,7 +18,14 @@ export default function LivesPage() {
       <main className="min-h-screen bg-background">
         <section className="relative min-h-[500px] flex items-center justify-center overflow-hidden bg-gradient-to-br from-background to-muted">
           <div className="absolute inset-0 z-0 opacity-5">
-            <img src="/uneac-logo.jpg" alt="" className="w-full h-full object-contain" />
+            <Image
+            src="/images/uneac-logo.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            aria-hidden="true"
+            className="object-contain"
+          />
           </div>
 
           <div className="container relative z-10 px-4 py-16 md:py-24">
