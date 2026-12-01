@@ -15,15 +15,20 @@ import { useOrders } from "@/lib/orders-context"
 import { useToast } from "@/hooks/use-toast"
 import { Loader2, User, Mail, Lock, ShoppingCart, Phone, CreditCard } from "lucide-react"
 import { formatBRL } from "@/lib/format"
+import { GoogleSignInButton, SeparadorOu } from "@/components/google-sign-in-button"
 
 export default function CheckoutPage() {
   const [loginData, setLoginData] = useState({ email: "", password: "" })
-  const [registerData, setRegisterData] = useState({ name: "", email: "", password: "", cpf: "", phone: "" })
+  const [registerData, setRegisterData] = useState({ name: "", email: "", password: "" })
+  // CPF e telefone saíram do cadastro e são pedidos aqui, que é quando fazem
+  // falta: emissão do certificado e da nota.
+  const [dadosCertificado, setDadosCertificado] = useState({ cpf: "", phone: "" })
+  const [salvandoDados, setSalvandoDados] = useState(false)
   const [activeTab, setActiveTab] = useState("login")
   const [isProcessing, setIsProcessing] = useState(false)
   const orderBeingCreated = useRef(false)
   const hasProcessedLoggedInUser = useRef(false)
-  const { user, login, register, isLoading } = useAuth()
+  const { user, login, register, updateProfile, isLoading } = useAuth()
   const { state: cartState, dispatch: cartDispatch } = useCart()
   const { createOrder } = useOrders()
   const { toast } = useToast()
@@ -33,10 +38,14 @@ export default function CheckoutPage() {
   useEffect(() => {
     // Only run once when we have a user, cart items, and haven't already processed
     if (
-      user && 
-      !isLoading && 
-      cartState.itemCount > 0 && 
-      !isProcessing && 
+      user &&
+      !isLoading &&
+      // Sem CPF e telefone não dá para emitir certificado nem nota: pedimos
+      // antes de registrar o pedido.
+      user.cpf &&
+      user.phone &&
+      cartState.itemCount > 0 &&
+      !isProcessing &&
       !orderBeingCreated.current &&
       !hasProcessedLoggedInUser.current
     ) {
@@ -44,6 +53,8 @@ export default function CheckoutPage() {
       processOrder(user.id)
     }
   }, [user, isLoading, cartState.itemCount, isProcessing])
+
+  const perfilIncompleto = Boolean(user && (!user.cpf || !user.phone))
 
   // Process order after login/register - with ref guard to prevent double calls
   const processOrder = async (userId: string) => {
@@ -85,6 +96,41 @@ export default function CheckoutPage() {
     }
   }
 
+  const handleSalvarDadosCertificado = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (salvandoDados || isProcessing) return
+
+    const cpfLimpo = dadosCertificado.cpf.replace(/\D/g, "")
+    if (cpfLimpo.length !== 11) {
+      toast({ title: "CPF inválido", description: "O CPF deve ter 11 dígitos.", variant: "destructive" })
+      return
+    }
+    if (dadosCertificado.phone.replace(/\D/g, "").length < 10) {
+      toast({ title: "Telefone inválido", description: "Informe o DDD e o número.", variant: "destructive" })
+      return
+    }
+
+    setSalvandoDados(true)
+    try {
+      const atualizado = await updateProfile(dadosCertificado)
+      if (atualizado) {
+        // O efeito lá em cima vê o perfil completo e segue com o pedido.
+        await processOrder(atualizado.id)
+      }
+    } catch (err: any) {
+      toast({
+        title: err?.message === "CPF_EXISTS" ? "CPF já cadastrado" : "Não foi possível salvar",
+        description:
+          err?.message === "CPF_EXISTS"
+            ? "Este CPF já está vinculado a outra conta."
+            : "Tente novamente em instantes.",
+        variant: "destructive",
+      })
+    } finally {
+      setSalvandoDados(false)
+    }
+  }
+
   const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     
@@ -113,13 +159,7 @@ export default function CheckoutPage() {
     
     if (isProcessing) return
 
-    const registeredUser = await register(
-      registerData.name,
-      registerData.email,
-      registerData.password,
-      registerData.cpf,
-      registerData.phone,
-    )
+    const registeredUser = await register(registerData.name, registerData.email, registerData.password)
 
     if (registeredUser) {
       toast({
@@ -229,9 +269,88 @@ export default function CheckoutPage() {
             <div className="order-1 lg:order-2">
               <div className="text-center mb-6">
                 <h1 className="text-2xl font-bold text-primary mb-2">Finalizar Compra</h1>
-                <p className="text-muted-foreground">Entre ou crie uma conta para continuar</p>
+                <p className="text-muted-foreground">
+                  {perfilIncompleto ? "Falta só confirmar seus dados" : "Entre ou crie uma conta para continuar"}
+                </p>
               </div>
 
+              {perfilIncompleto ? (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Dados para o certificado</CardTitle>
+                    <CardDescription>
+                      Precisamos do seu CPF e telefone para emitir o certificado e a nota. É rápido e só pedimos uma
+                      vez.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <form onSubmit={handleSalvarDadosCertificado} className="space-y-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="certificado-cpf">CPF</Label>
+                        <div className="relative">
+                          <CreditCard className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                          <Input
+                            id="certificado-cpf"
+                            type="text"
+                            inputMode="numeric"
+                            placeholder="000.000.000-00"
+                            value={dadosCertificado.cpf}
+                            onChange={(e) => {
+                              const value = e.target.value.replace(/\D/g, "")
+                              const formatted = value
+                                .replace(/(\d{3})(\d)/, "$1.$2")
+                                .replace(/(\d{3})(\d)/, "$1.$2")
+                                .replace(/(\d{3})(\d{1,2})$/, "$1-$2")
+                              setDadosCertificado((prev) => ({ ...prev, cpf: formatted }))
+                            }}
+                            className="pl-10"
+                            maxLength={14}
+                            required
+                            disabled={salvandoDados || isProcessing}
+                          />
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <Label htmlFor="certificado-phone">Telefone</Label>
+                        <div className="relative">
+                          <Phone className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
+                          <Input
+                            id="certificado-phone"
+                            type="tel"
+                            inputMode="numeric"
+                            placeholder="(00) 00000-0000"
+                            value={dadosCertificado.phone}
+                            onChange={(e) => {
+                              const value = e.target.value.replace(/\D/g, "")
+                              const formatted = value
+                                .replace(/(\d{2})(\d)/, "($1) $2")
+                                .replace(/(\d{5})(\d)/, "$1-$2")
+                                .replace(/(-\d{4})\d+?$/, "$1")
+                              setDadosCertificado((prev) => ({ ...prev, phone: formatted }))
+                            }}
+                            className="pl-10"
+                            maxLength={15}
+                            required
+                            disabled={salvandoDados || isProcessing}
+                          />
+                        </div>
+                      </div>
+
+                      <Button type="submit" className="w-full" disabled={salvandoDados || isProcessing}>
+                        {salvandoDados || isProcessing ? (
+                          <>
+                            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                            Processando...
+                          </>
+                        ) : (
+                          "Confirmar e finalizar pedido"
+                        )}
+                      </Button>
+                    </form>
+                  </CardContent>
+                </Card>
+              ) : (
               <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                 <TabsList className="grid w-full grid-cols-2">
                   <TabsTrigger value="login">Já sou cliente</TabsTrigger>
@@ -245,6 +364,9 @@ export default function CheckoutPage() {
                       <CardDescription>Entre com seu email e senha</CardDescription>
                     </CardHeader>
                     <CardContent>
+                      <GoogleSignInButton next="/checkout" label="Entrar com o Google" />
+                      <SeparadorOu />
+
                       <form onSubmit={handleLogin} className="space-y-4">
                         <div className="space-y-2">
                           <Label htmlFor="login-email">Email</Label>
@@ -338,54 +460,6 @@ export default function CheckoutPage() {
                           </div>
                         </div>
                         <div className="space-y-2">
-                          <Label htmlFor="register-cpf">CPF</Label>
-                          <div className="relative">
-                            <CreditCard className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                            <Input
-                              id="register-cpf"
-                              type="text"
-                              placeholder="000.000.000-00"
-                              value={registerData.cpf}
-                              onChange={(e) => {
-                                const value = e.target.value.replace(/\D/g, "")
-                                const formatted = value
-                                  .replace(/(\d{3})(\d)/, "$1.$2")
-                                  .replace(/(\d{3})(\d)/, "$1.$2")
-                                  .replace(/(\d{3})(\d{1,2})$/, "$1-$2")
-                                setRegisterData((prev) => ({ ...prev, cpf: formatted }))
-                              }}
-                              className="pl-10"
-                              maxLength={14}
-                              required
-                              disabled={isLoading || isProcessing}
-                            />
-                          </div>
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="register-phone">Telefone</Label>
-                          <div className="relative">
-                            <Phone className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-                            <Input
-                              id="register-phone"
-                              type="tel"
-                              placeholder="(00) 00000-0000"
-                              value={registerData.phone}
-                              onChange={(e) => {
-                                const value = e.target.value.replace(/\D/g, "")
-                                const formatted = value
-                                  .replace(/(\d{2})(\d)/, "($1) $2")
-                                  .replace(/(\d{5})(\d)/, "$1-$2")
-                                  .replace(/(-\d{4})\d+?$/, "$1")
-                                setRegisterData((prev) => ({ ...prev, phone: formatted }))
-                              }}
-                              className="pl-10"
-                              maxLength={15}
-                              required
-                              disabled={isLoading || isProcessing}
-                            />
-                          </div>
-                        </div>
-                        <div className="space-y-2">
                           <Label htmlFor="register-password">Criar Senha</Label>
                           <div className="relative">
                             <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
@@ -421,6 +495,7 @@ export default function CheckoutPage() {
                   </Card>
                 </TabsContent>
               </Tabs>
+              )}
             </div>
           </div>
         </div>
