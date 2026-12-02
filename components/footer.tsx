@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { Instagram, Facebook, Youtube, MapPin, Mail } from "lucide-react"
+import { CookiePreferencesLink } from "@/components/cookie-banner"
 
 export function Footer() {
   return (
@@ -67,6 +68,9 @@ export function Footer() {
               <Link href="/termos-uso" className="text-sm text-muted-foreground hover:text-primary transition-colors">
                 Termos de Uso
               </Link>
+              {/* Pela LGPD o consentimento tem de ser revogável a qualquer momento;
+                  este link devolve a escolha ao visitante. */}
+              <CookiePreferencesLink className="text-sm text-left text-muted-foreground hover:text-primary transition-colors" />
             </nav>
           </div>
 

@@ -197,11 +197,11 @@ export default function CadastroPage() {
           <div className="text-center mt-6">
             <p className="text-xs text-muted-foreground">
               Ao criar uma conta, você concorda com nossos{" "}
-              <Link href="/termos" className="text-primary hover:underline">
+              <Link href="/termos-uso" className="text-primary hover:underline">
                 Termos de Uso
               </Link>{" "}
               e{" "}
-              <Link href="/privacidade" className="text-primary hover:underline">
+              <Link href="/politica-privacidade" className="text-primary hover:underline">
                 Política de Privacidade
               </Link>
             </p>

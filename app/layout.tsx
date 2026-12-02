@@ -1,7 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Inter, JetBrains_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
+import { AnalyticsConsentida } from "@/components/analytics-consentida"
 import { Suspense } from "react"
 import { CartProvider } from "@/lib/cart-context"
 import { AuthProvider } from "@/lib/auth-context"
@@ -94,7 +94,7 @@ export default function RootLayout({
             </CartProvider>
           </OrdersProvider>
         </AuthProvider>
-        <Analytics />
+        <AnalyticsConsentida />
       </body>
     </html>
   )
