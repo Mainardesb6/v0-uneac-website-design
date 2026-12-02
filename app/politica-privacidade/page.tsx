@@ -2,6 +2,12 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
 
+export const metadata = {
+  title: "Política de Privacidade",
+  description:
+    "Como a UNEAC coleta, usa e protege seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD).",
+}
+
 export default function PoliticaPrivacidadePage() {
   return (
     <div className="min-h-screen flex flex-col">
@@ -10,7 +16,7 @@ export default function PoliticaPrivacidadePage() {
         <section className="bg-muted/30 py-16">
           <div className="container mx-auto px-4 text-center">
             <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Política de Privacidade</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Última atualização: Fevereiro de 2025</p>
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Última atualização: dezembro de 2026</p>
           </div>
         </section>
 
@@ -26,75 +32,162 @@ export default function PoliticaPrivacidadePage() {
               </p>
 
               <h2 className="text-2xl font-bold text-foreground mb-4">2. Dados Coletados</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">Coletamos os seguintes tipos de dados:</p>
-              <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-6">
-                <li>Dados de identificação: nome completo, CPF, RG, data de nascimento</li>
-                <li>Dados de contato: e-mail, telefone, endereço</li>
-                <li>Dados acadêmicos: formação, área de atuação, instituição de ensino</li>
-                <li>Dados de navegação: endereço IP, cookies, páginas visitadas</li>
-                <li>Dados de pagamento: informações de transações financeiras (processadas por terceiros seguros)</li>
-              </ul>
-
-              <h2 className="text-2xl font-bold text-foreground mb-4">3. Finalidade do Uso dos Dados</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">Utilizamos seus dados para:</p>
-              <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-6">
-                <li>Processar matrículas e emitir certificados</li>
-                <li>Comunicar informações sobre cursos, eventos e novidades</li>
-                <li>Melhorar nossos serviços e experiência do usuário</li>
-                <li>Cumprir obrigações legais e regulatórias</li>
-                <li>Prevenir fraudes e garantir a segurança da plataforma</li>
-              </ul>
-
-              <h2 className="text-2xl font-bold text-foreground mb-4">4. Compartilhamento de Dados</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
-                Não vendemos, alugamos ou compartilhamos seus dados pessoais com terceiros para fins comerciais. Seus
-                dados podem ser compartilhados apenas com:
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Coletamos somente o necessário para criar sua conta e registrar seus pedidos:
               </p>
-              <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-6">
-                <li>Instituições parceiras para emissão de certificados (Faculdade Dom Bosco de Cornélio Procópio)</li>
-                <li>Processadores de pagamento para transações financeiras</li>
-                <li>Autoridades governamentais quando exigido por lei</li>
+              <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-4">
+                <li>
+                  <strong>No cadastro:</strong> nome completo e e-mail. Se você escolher entrar com o Google, recebemos
+                  da sua conta Google apenas o nome e o e-mail.
+                </li>
+                <li>
+                  <strong>Na finalização do pedido:</strong> CPF e telefone, usados para identificar a matrícula e
+                  emitir o certificado.
+                </li>
+                <li>
+                  <strong>Nos pedidos:</strong> cursos escolhidos, carga horária, valor e situação do pagamento.
+                </li>
+                <li>
+                  <strong>Se você nos escrever:</strong> o conteúdo das mensagens enviadas pelo formulário de contato,
+                  por e-mail ou por WhatsApp, inclusive documentos que você envie para emissão de certificado.
+                </li>
+                <li>
+                  <strong>Navegação:</strong> endereço IP e páginas visitadas, para medição de audiência — coletados
+                  apenas se você autorizar os cookies opcionais (item 7).
+                </li>
               </ul>
 
-              <h2 className="text-2xl font-bold text-foreground mb-4">5. Segurança dos Dados</h2>
+              <h2 className="text-2xl font-bold text-foreground mb-4">3. Dados que não coletamos</h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Implementamos medidas técnicas e organizacionais adequadas para proteger seus dados contra acesso não
-                autorizado, perda, destruição ou alteração. Utilizamos criptografia, firewalls e controles de acesso
-                rigorosos.
+                Para que não haja dúvida: este site <strong>não coleta dados de pagamento</strong>. Não há meio de
+                pagamento integrado ao site, e nenhum número de cartão, conta ou chave Pix passa por nossos servidores —
+                o pagamento é combinado diretamente com nossa equipe por WhatsApp. Também não pedimos RG, data de
+                nascimento, endereço residencial nem histórico acadêmico no cadastro.
               </p>
 
-              <h2 className="text-2xl font-bold text-foreground mb-4">6. Seus Direitos</h2>
+              <h2 className="text-2xl font-bold text-foreground mb-4">4. Finalidade e base legal</h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                A LGPD exige que todo tratamento tenha uma base legal. As nossas são estas:
+              </p>
+              <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-6">
+                <li>
+                  <strong>Execução de contrato</strong> (art. 7º, V): criar e manter sua conta, registrar e acompanhar
+                  pedidos, emitir certificados e dar suporte.
+                </li>
+                <li>
+                  <strong>Consentimento</strong> (art. 7º, I): medição de audiência, exibição de vídeos do Instagram
+                  dentro do site e envio de comunicações sobre cursos, eventos e novidades. Você pode recusar ou
+                  revogar a qualquer momento.
+                </li>
+                <li>
+                  <strong>Cumprimento de obrigação legal</strong> (art. 7º, II): guarda de registros exigida pela
+                  legislação educacional, fiscal e pelo Marco Civil da Internet.
+                </li>
+                <li>
+                  <strong>Legítimo interesse</strong> (art. 7º, IX): segurança da plataforma e prevenção a fraude e
+                  abuso, como limitar tentativas de login.
+                </li>
+              </ul>
+
+              <h2 className="text-2xl font-bold text-foreground mb-4">5. Compartilhamento de Dados</h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Não vendemos, alugamos nem cedemos seus dados pessoais para fins comerciais. Eles são compartilhados
+                apenas com quem é necessário para o site funcionar:
+              </p>
+              <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-4">
+                <li>
+                  <strong>Supabase</strong> — banco de dados e autenticação, onde sua conta e seus pedidos ficam
+                  armazenados.
+                </li>
+                <li>
+                  <strong>Vercel</strong> — hospedagem do site e medição de audiência.
+                </li>
+                <li>
+                  <strong>Google</strong> — somente se você optar por entrar com sua conta Google.
+                </li>
+                <li>
+                  <strong>Meta (Instagram)</strong> — somente se você autorizar o carregamento dos vídeos exibidos no
+                  site.
+                </li>
+                <li>
+                  <strong>Faculdade Dom Bosco de Cornélio Procópio</strong> — instituição parceira na emissão de
+                  certificados.
+                </li>
+                <li>
+                  <strong>Autoridades públicas</strong> — quando houver requisição legal ou ordem judicial.
+                </li>
+              </ul>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                <strong>Transferência internacional:</strong> Supabase, Vercel, Google e Meta operam servidores fora do
+                Brasil, principalmente nos Estados Unidos. Isso significa que seus dados podem ser processados no
+                exterior, nos termos dos arts. 33 e seguintes da LGPD, sempre sujeitos às cláusulas contratuais de
+                proteção de dados desses fornecedores.
+              </p>
+
+              <h2 className="text-2xl font-bold text-foreground mb-4">6. Segurança dos Dados</h2>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                Adotamos medidas técnicas e organizacionais para proteger seus dados contra acesso não autorizado,
+                perda, destruição ou alteração. O tráfego do site é criptografado (HTTPS), as senhas são armazenadas
+                apenas como hash, o acesso aos dados é restrito por políticas de permissão no banco e o painel
+                administrativo é limitado a contas autorizadas.
+              </p>
+
+              <h2 className="text-2xl font-bold text-foreground mb-4">7. Cookies</h2>
+              <p className="text-muted-foreground leading-relaxed mb-4">
+                Usamos duas categorias de cookies e tecnologias semelhantes:
+              </p>
+              <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-4">
+                <li>
+                  <strong>Essenciais</strong> — mantêm você conectado à sua conta e guardam os itens do seu carrinho.
+                  Sem eles o site não funciona, por isso não dependem de autorização.
+                </li>
+                <li>
+                  <strong>Opcionais</strong> — medição de audiência (Vercel Analytics) e o player de vídeo do Instagram,
+                  que grava cookies da Meta no seu navegador. Só são carregados depois do seu &ldquo;Aceitar&rdquo;.
+                </li>
+              </ul>
+              <p className="text-muted-foreground leading-relaxed mb-6">
+                Recusar os opcionais não limita nenhuma funcionalidade do site: você continua navegando, comprando e
+                acessando sua conta normalmente. Para mudar sua escolha depois, use o link{" "}
+                <strong>Preferências de cookies</strong> no rodapé de qualquer página.
+              </p>
+
+              <h2 className="text-2xl font-bold text-foreground mb-4">8. Seus Direitos</h2>
               <p className="text-muted-foreground leading-relaxed mb-4">De acordo com a LGPD, você tem direito a:</p>
-              <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-6">
+              <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-4">
                 <li>Confirmar a existência de tratamento de dados</li>
                 <li>Acessar seus dados pessoais</li>
                 <li>Corrigir dados incompletos, inexatos ou desatualizados</li>
                 <li>Solicitar a anonimização, bloqueio ou eliminação de dados desnecessários</li>
                 <li>Revogar o consentimento</li>
                 <li>Solicitar a portabilidade dos dados</li>
+                <li>Ser informado sobre com quem compartilhamos seus dados</li>
+                <li>Opor-se a tratamento feito com base em legítimo interesse</li>
               </ul>
-
-              <h2 className="text-2xl font-bold text-foreground mb-4">7. Cookies</h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Utilizamos cookies para melhorar sua experiência de navegação, analisar o tráfego do site e personalizar
-                conteúdo. Você pode gerenciar suas preferências de cookies nas configurações do seu navegador.
+                Você pode consultar os dados da sua conta e o histórico de pedidos na página{" "}
+                <strong>Minha Conta</strong>. Para corrigir, excluir ou receber uma cópia desses dados, use os contatos
+                do item 11 — respondemos em até 15 dias.
               </p>
 
-              <h2 className="text-2xl font-bold text-foreground mb-4">8. Retenção de Dados</h2>
+              <h2 className="text-2xl font-bold text-foreground mb-4">9. Retenção de Dados</h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Mantemos seus dados pessoais pelo tempo necessário para cumprir as finalidades descritas nesta política,
-                salvo quando a lei exigir um período de retenção mais longo.
+                Mantemos os dados da sua conta enquanto ela existir. Os registros de matrícula e certificação são
+                guardados pelo prazo exigido pela legislação educacional, mesmo após o encerramento da conta, porque
+                sustentam a validade do certificado emitido. Pedidos de exclusão são atendidos no que a lei permitir
+                excluir, e informamos o que precisar ser mantido e por quê.
               </p>
 
-              <h2 className="text-2xl font-bold text-foreground mb-4">9. Alterações nesta Política</h2>
+              <h2 className="text-2xl font-bold text-foreground mb-4">10. Alterações nesta Política</h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Podemos atualizar esta Política de Privacidade periodicamente. Notificaremos você sobre mudanças
-                significativas por e-mail ou através de aviso em nosso site.
+                Podemos atualizar esta Política de Privacidade periodicamente. A data da última revisão aparece no topo
+                desta página, e mudanças significativas serão comunicadas por e-mail ou por aviso no site.
               </p>
 
-              <h2 className="text-2xl font-bold text-foreground mb-4">10. Contato</h2>
+              <h2 className="text-2xl font-bold text-foreground mb-4">11. Contato</h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                Para exercer seus direitos ou esclarecer dúvidas sobre esta política, entre em contato conosco:
+                Para exercer seus direitos ou esclarecer dúvidas sobre esta política, fale com o Encarregado pelo
+                Tratamento de Dados Pessoais (DPO) da UNEAC:
               </p>
               <ul className="list-none text-muted-foreground space-y-2 mb-6">
                 <li>
