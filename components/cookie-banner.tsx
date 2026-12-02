@@ -30,7 +30,7 @@ export function CookieBanner() {
             <p className="text-sm text-foreground">
               Utilizamos cookies para melhorar sua experiência em nosso site. Ao continuar navegando, você concorda com
               nossa{" "}
-              <a href="/politica-de-privacidade" className="text-primary hover:underline font-medium">
+              <a href="/politica-privacidade" className="text-primary hover:underline font-medium">
                 Política de Privacidade
               </a>
               .

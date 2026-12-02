@@ -64,11 +64,9 @@ export default function QuemSomosPage() {
                   No campo da inovação tecnológica, a instituição destaca-se pela utilização de recursos digitais
                   interativos e metodologias diferenciadas de ensino, que aproximam a experiência do aluno à prática
                   profissional. Sua atuação nas plataformas digitais, como Instagram e grupos de WhatsApp, fortaleceu a
-                  divulgação e comercialização dos cursos. Contudo, em fevereiro de 2025, a UNEAC enfrentou o banimento
-                  injustificado de sua conta no WhatsApp, episódio que acarretou significativo prejuízo financeiro. Após
-                  a reversão da situação, a empresa investiu em novas estratégias de divulgação, incluindo o
-                  fortalecimento de seu site institucional, que se consolidou como ferramenta estável e eficaz para
-                  promoção de cursos e interação com os estudantes.
+                  divulgação e comercialização dos cursos. A empresa investe continuamente em novas estratégias de
+                  divulgação, com destaque para o fortalecimento de seu site institucional, que se consolidou como
+                  ferramenta estável e eficaz para promoção de cursos e interação com os estudantes.
                 </p>
 
                 <h2 className="text-2xl font-bold text-foreground mb-4 mt-8">Nossa Relevância</h2>
