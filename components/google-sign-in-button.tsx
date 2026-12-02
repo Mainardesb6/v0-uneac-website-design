@@ -35,7 +35,7 @@ const TEXTOS: Record<Variante, string> = {
 // ser a variante do bundle que já traz o ladrilho branco atrás dele.
 const TEMAS: Record<Tema, { fundo: string; borda: string | null; texto: string; logo: string }> = {
   light: { fundo: "#FFFFFF", borda: "#747775", texto: "#1F1F1F", logo: "/google-logo.svg" },
-  dark: { fundo: "#131314", borda: "#8E918F", texto: "#E3E3E3", logo: "/google-logo-dark.svg" },
+  dark: { fundo: "#131314", borda: "#8E918F", texto: "#E3E3E3", logo: "/google-logo-on-white.svg" },
   neutral: { fundo: "#F2F2F2", borda: null, texto: "#1F1F1F", logo: "/google-logo.svg" },
 }
 
