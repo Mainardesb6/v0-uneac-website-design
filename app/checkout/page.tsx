@@ -11,11 +11,11 @@ import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { useAuth } from "@/lib/auth-context"
 import { useCart } from "@/lib/cart-context"
-import { useOrders } from "@/lib/orders-context"
 import { useToast } from "@/hooks/use-toast"
 import { Loader2, User, Mail, Lock, ShoppingCart, Phone, CreditCard } from "lucide-react"
 import { formatBRL } from "@/lib/format"
 import { GoogleSignInButton, SeparadorOu } from "@/components/google-sign-in-button"
+import { criarPedido } from "./actions"
 
 export default function CheckoutPage() {
   const [loginData, setLoginData] = useState({ email: "", password: "" })
@@ -30,7 +30,7 @@ export default function CheckoutPage() {
   const hasProcessedLoggedInUser = useRef(false)
   const { user, login, register, updateProfile, isLoading } = useAuth()
   const { state: cartState, dispatch: cartDispatch } = useCart()
-  const { createOrder } = useOrders()
+  // createOrder saiu daqui: a criação do pedido passou para a Server Action.
   const { toast } = useToast()
   const router = useRouter()
   
@@ -67,19 +67,27 @@ export default function CheckoutPage() {
     setIsProcessing(true)
 
     try {
-      // Copy items before attempting to create order
-      const itemsToOrder = [...cartState.items]
-      const totalToCharge = cartState.total
-      
-      // Create order FIRST - only clear cart if successful
-      const order = await createOrder(userId, itemsToOrder, totalToCharge)
+      // O cliente manda apenas O QUE quer comprar. O preço e o total são
+      // calculados no servidor, em app/checkout/actions.ts, a partir de
+      // courses-data/ebooks-data. Antes vinham daqui e eram gravados como
+      // chegassem, o que permitia registrar um pedido de R$ 0,01.
+      const itensSolicitados = cartState.items.map((item) => ({
+        id: String(item.courseId || item.id),
+        hours: item.hours,
+      }))
 
-      // Order created successfully - NOW clear the cart
+      const resultado = await criarPedido(itensSolicitados)
+
+      if (!resultado.ok || !resultado.orderId) {
+        throw new Error(resultado.erro ?? "Erro ao criar pedido")
+      }
+
+      // Pedido criado com sucesso - SÓ AGORA limpamos o carrinho
       cartDispatch({ type: "CLEAR_CART" })
 
       toast({
         title: "Pedido criado com sucesso!",
-        description: `Pedido #${order.id} registrado.`,
+        description: `Pedido #${resultado.orderId} registrado.`,
       })
 
       router.push("/minha-conta")
@@ -87,7 +95,10 @@ export default function CheckoutPage() {
       console.error("Error creating order:", error)
       toast({
         title: "Erro ao criar pedido",
-        description: "Ocorreu um erro ao processar seu pedido. Tente novamente.",
+        description:
+          error instanceof Error && error.message
+            ? error.message
+            : "Ocorreu um erro ao processar seu pedido. Tente novamente.",
         variant: "destructive",
       })
       // Reset flags so user can try again - cart items are preserved
