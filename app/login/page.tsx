@@ -87,7 +87,7 @@ export default function LoginPage() {
             </CardHeader>
             <CardContent>
               {/* Primeiro o Google: é o caminho que não depende de e-mail. */}
-              <GoogleSignInButton next="/minha-conta" label="Entrar com o Google" />
+              <GoogleSignInButton next="/minha-conta" variante="entrar" />
               <SeparadorOu />
 
               <form onSubmit={handleSubmit} className="space-y-4">
