@@ -1,72 +1,59 @@
-import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
 import { Clock } from "lucide-react"
+import { CourseImage } from "@/components/course-image"
 import type { Course } from "@/lib/courses-data"
-
-// Cursos com uma única opção de carga horária têm preço especial e arte
-// quadrada; os demais usam a proporção 16:9 padrão do catálogo.
-function hasCustomHourOptions(course: Course): boolean {
-  return !!(course.hourOptions && course.hourOptions.length === 1)
-}
+import { areaDoCurso } from "@/lib/areas"
+import { cargasHorarias, menorPreco, urlDoCurso } from "@/lib/course-links"
+import { formatBRL } from "@/lib/format"
 
 interface CourseCardProps {
   course: Course
-  /**
-   * Posição do card na listagem. As três primeiras imagens entram com
-   * prioridade (estão visíveis de cara); o resto fica no lazy loading
-   * padrão do next/image.
-   */
+  /** Posição na listagem: as primeiras imagens já estão na tela e têm prioridade. */
   index?: number
 }
 
 export function CourseCard({ course, index = 0 }: CourseCardProps) {
-  const quadrado = hasCustomHourOptions(course)
+  const area = areaDoCurso(course)
+  const variasOpcoes = (course.hourOptions?.length ?? 0) > 1
 
   return (
-    <Card className="group flex flex-col hover:shadow-lg transition-all duration-300 hover:-translate-y-1">
-      <div
-        className={`relative overflow-hidden rounded-t-lg ${quadrado ? "aspect-square bg-muted/20" : "aspect-video"}`}
-      >
-        <Image
-          src={course.image || "/placeholder.svg"}
-          alt={course.title}
-          fill
-          sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          priority={index < 3}
-          className={`group-hover:scale-105 transition-transform duration-300 ${quadrado ? "object-contain" : "object-cover"}`}
+    <article className="group relative flex flex-col overflow-hidden rounded-xl border bg-card transition-[border-color,box-shadow] duration-200 hover:border-marca hover:shadow-[0_14px_34px_-14px_rgb(11_42_60/0.32)] has-[a:focus-visible]:ring-[3px] has-[a:focus-visible]:ring-ring">
+      <div className="relative aspect-[16/10] overflow-hidden bg-muted">
+        <CourseImage
+          course={course}
+          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          priority={index < 4}
         />
       </div>
 
-      <CardHeader className="pb-3">
-        <div className="flex items-center justify-between mb-2">
-          <Badge variant="secondary" className="text-xs">
-            {course.category}
-          </Badge>
-          <div className="flex items-center text-sm text-muted-foreground">
-            <Clock className="h-4 w-4 mr-1" />
-            {course.duration}
-          </div>
-        </div>
-        <CardTitle className="text-lg font-semibold leading-tight text-balance">{course.title}</CardTitle>
-      </CardHeader>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
+          <span className="size-2.5 rounded-full" style={{ backgroundColor: area.cor }} aria-hidden="true" />
+          {course.category}
+        </p>
+        <h3 className="mt-2 text-[1.0625rem] font-bold leading-snug">
+          {/* O link cobre o cartão inteiro. */}
+          <Link href={urlDoCurso(course)} className="outline-none after:absolute after:inset-0">
+            {course.title}
+          </Link>
+        </h3>
 
-      {/* flex-1 + mt-auto no rodapé mantêm preço e botão alinhados entre
-          cards da mesma linha, mesmo com títulos de alturas diferentes. */}
-      <CardContent className="flex flex-1 flex-col space-y-4">
-        <CardDescription className="text-sm leading-relaxed line-clamp-3">
-          {course.description.split("\n")[0]}
-        </CardDescription>
-
-        <div className="mt-auto flex items-center justify-between pt-2">
-          <div className="text-lg font-bold text-primary">{course.price}</div>
-          <Button asChild size="sm" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-            <Link href={`/curso/${course.id}`}>Saiba Mais</Link>
-          </Button>
+        <div className="mt-auto pt-5">
+          <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
+            <Clock className="size-4" aria-hidden="true" />
+            {cargasHorarias(course)}
+          </p>
+          <p className="mt-3 flex items-baseline justify-between gap-2 border-t pt-3">
+            <span>
+              {variasOpcoes && <span className="text-sm text-muted-foreground">a partir de </span>}
+              <strong className="text-lg font-extrabold tabular-nums">{formatBRL(menorPreco(course))}</strong>
+            </span>
+            <span className="text-sm font-semibold text-primary group-hover:underline" aria-hidden="true">
+              Ver curso
+            </span>
+          </p>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </article>
   )
 }

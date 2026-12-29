@@ -1,6 +1,7 @@
 "use client"
 import { useState, type FormEvent } from "react"
 import { Header } from "@/components/header"
+import { PageHeader } from "@/components/page-header"
 import { Footer } from "@/components/footer"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { Button } from "@/components/ui/button"
@@ -8,6 +9,7 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Mail, Phone, MapPin, Loader2, CheckCircle } from "lucide-react"
+import { linkWhatsApp } from "@/lib/site"
 import { createClient } from "@/lib/supabase/client"
 
 type ContactFormData = {
@@ -65,15 +67,9 @@ export default function ContatoPage() {
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        {/* Hero Section */}
-        <section className="bg-muted/30 py-16">
-          <div className="container mx-auto px-4 text-center">
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Contato</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Entre em contato conosco. Estamos aqui para esclarecer suas dúvidas e ajudá-lo a escolher o melhor curso
-            </p>
-          </div>
-        </section>
+        <PageHeader titulo="Fale com a UNEAC">
+          <p>Tire dúvidas sobre cursos, certificado e matrícula. O WhatsApp é o caminho mais rápido.</p>
+        </PageHeader>
 
         {/* Contact Content */}
         <section className="py-16">
@@ -83,7 +79,7 @@ export default function ContatoPage() {
               <div>
                 <Card>
                   <CardHeader>
-                    <CardTitle className="text-2xl">Envie sua Mensagem</CardTitle>
+                    <CardTitle className="text-2xl">Envie sua mensagem</CardTitle>
                   </CardHeader>
                   <CardContent>
                     {isSubmitted ? (
@@ -102,6 +98,7 @@ export default function ContatoPage() {
                           </div>
                         )}
                         <Input
+                          aria-label="Seu nome completo"
                           placeholder="Seu nome completo"
                           value={name}
                           onChange={(e) => setName(e.target.value)}
@@ -110,6 +107,7 @@ export default function ContatoPage() {
                         />
                         <Input
                           type="email"
+                          aria-label="Seu e-mail"
                           placeholder="Seu e-mail"
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
@@ -118,12 +116,14 @@ export default function ContatoPage() {
                         />
                         <Input
                           type="tel"
+                          aria-label="Seu telefone (opcional)"
                           placeholder="Seu telefone (opcional)"
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           disabled={isLoading}
                         />
                         <Textarea
+                          aria-label="Sua mensagem"
                           placeholder="Sua mensagem"
                           rows={5}
                           value={message}
@@ -154,18 +154,25 @@ export default function ContatoPage() {
               {/* Contact Information */}
               <div className="space-y-6">
                 <div>
-                  <h2 className="text-2xl font-bold mb-6">Outras Formas de Contato</h2>
+                  <h2 className="text-2xl font-bold mb-6">Outras formas de contato</h2>
                 </div>
 
                 <Card>
                   <CardContent className="p-6">
                     <div className="flex items-start space-x-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-nevoa">
                         <Phone className="h-6 w-6 text-primary" />
                       </div>
                       <div>
                         <h3 className="font-semibold mb-1">WhatsApp</h3>
-                        <p className="text-muted-foreground">+55 (43) 99643-0458</p>
+                        <a
+                          href={linkWhatsApp("Olá! Vim pelo site da UNEAC e gostaria de tirar uma dúvida.")}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-medium text-primary underline underline-offset-4"
+                        >
+                          (43) 99643-0458
+                        </a>
                         <p className="text-sm text-muted-foreground mt-1">
                           Atendimento de segunda a sexta, das 8h às 18h
                         </p>
@@ -177,7 +184,7 @@ export default function ContatoPage() {
                 <Card>
                   <CardContent className="p-6">
                     <div className="flex items-start space-x-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-nevoa">
                         <Mail className="h-6 w-6 text-primary" />
                       </div>
                       <div>
@@ -192,13 +199,13 @@ export default function ContatoPage() {
                 <Card>
                   <CardContent className="p-6">
                     <div className="flex items-start space-x-4">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary/10">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-nevoa">
                         <MapPin className="h-6 w-6 text-primary" />
                       </div>
                       <div>
                         <h3 className="font-semibold mb-1">Endereço</h3>
-                        <p className="text-muted-foreground">Cursos 100% Online</p>
-                        <p className="text-sm text-muted-foreground mt-1">Atendemos todo o território nacional</p>
+                        <p className="text-muted-foreground">Avenida Getúlio Vargas, 785, Centro, Jacarezinho, PR</p>
+                        <p className="text-sm text-muted-foreground mt-1">Cursos online para todo o Brasil</p>
                       </div>
                     </div>
                   </CardContent>

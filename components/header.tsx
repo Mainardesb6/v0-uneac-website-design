@@ -4,12 +4,42 @@ import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
-import { Menu, X, ShoppingCart, User, LogOut, Mail } from "lucide-react"
+import { Menu, Search, X, ShoppingCart, User, LogOut, Mail } from "lucide-react"
 import { useCart } from "@/lib/cart-context"
 import { useAuth } from "@/lib/auth-context"
 import { CartSidebar } from "@/components/cart-sidebar"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { createClient } from "@/lib/supabase/client"
+import { cn } from "@/lib/utils"
+
+const MENU: { nome: string; href: string; soTelaLarga?: boolean }[] = [
+  { nome: "Cursos online", href: "/cursos" },
+  { nome: "Presenciais", href: "/cursos-presenciais" },
+  { nome: "Turmas do mês", href: "/cursos-mensais" },
+  { nome: "eBooks", href: "/ebooks" },
+  { nome: "Aulas gratuitas", href: "/lives" },
+  { nome: "Quem somos", href: "/quem-somos", soTelaLarga: true },
+  { nome: "Contato", href: "/contato", soTelaLarga: true },
+]
+
+/** Formulário comum, sem JavaScript: envia para /cursos?q=, que já lê a busca da URL. */
+function BuscaCursos({ className }: { className?: string }) {
+  return (
+    <form action="/cursos" role="search" className={cn("relative", className)}>
+      <Search
+        className="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-primary"
+        aria-hidden="true"
+      />
+      <input
+        type="search"
+        name="q"
+        aria-label="Buscar cursos"
+        placeholder="Qual curso você procura?"
+        className="h-11 w-full rounded-lg border border-input bg-background pl-11 pr-3 text-base outline-none placeholder:text-muted-foreground focus-visible:border-primary focus-visible:ring-[3px] focus-visible:ring-ring/40"
+      />
+    </form>
+  )
+}
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -66,41 +96,37 @@ export function Header() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full border-b bg-background backdrop-blur supports-[backdrop-filter]:bg-background/95">
-        <div className="container mx-auto flex h-16 items-center justify-between px-4">
-          <Link href="/" className="flex items-center p-2 rounded-lg bg-white/90 shadow-sm">
-            <Image src="/images/uneac-logo.jpg" alt="UNEAC" width={120} height={40} className="h-10 w-auto" priority />
+      <header className="sticky top-0 z-50 w-full border-b bg-background">
+        <div className="container mx-auto flex h-[4.5rem] items-center gap-4 px-4 lg:gap-6">
+          <Link href="/" className="shrink-0">
+            <Image
+              src="/images/uneac-logo.jpg"
+              alt="UNEAC, página inicial"
+              width={150}
+              height={80}
+              className="h-12 w-auto max-w-none"
+              priority
+            />
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            <Link href="/" className="text-sm font-medium hover:text-primary transition-colors">
-              Início
-            </Link>
-            <Link href="/cursos" className="text-sm font-medium hover:text-primary transition-colors">
-              Cursos
-            </Link>
-            <Link href="/cursos-presenciais" className="text-sm font-medium hover:text-primary transition-colors">
-              Cursos Presenciais
-            </Link>
-            <Link href="/cursos-mensais" className="text-sm font-medium hover:text-primary transition-colors">
-              Cursos Mensais
-            </Link>
-            <Link href="/ebooks" className="text-sm font-medium hover:text-primary transition-colors">
-              eBooks
-            </Link>
-            <Link href="/lives" className="text-sm font-medium hover:text-primary transition-colors">
-              Conteúdo Gratuito
-            </Link>
-            <Link href="/quem-somos" className="text-sm font-medium hover:text-primary transition-colors">
-              Quem Somos
-            </Link>
-            <Link href="/contato" className="text-sm font-medium hover:text-primary transition-colors">
-              Contato
-            </Link>
+          <BuscaCursos className="hidden min-w-0 max-w-md flex-1 md:block" />
+
+          <nav aria-label="Principal" className="hidden shrink-0 items-center gap-5 xl:flex">
+            {MENU.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "whitespace-nowrap text-[0.9375rem] font-medium transition-colors hover:text-primary",
+                  item.soTelaLarga && "hidden 2xl:block",
+                )}
+              >
+                {item.nome}
+              </Link>
+            ))}
           </nav>
 
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="ml-auto hidden shrink-0 items-center gap-2 md:flex">
             {user ? (
               <div className="relative" ref={userMenuRef}>
                 <button
@@ -160,107 +186,56 @@ export function Header() {
               </div>
             ) : (
               <>
-                <Button variant="ghost" size="sm" asChild>
-                  <Link href="/login">Login</Link>
-                </Button>
-                <Button size="sm" asChild className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                  <Link href="/cadastro">Cadastre-se</Link>
+                <Button variant="ghost" asChild>
+                  <Link href="/login">Entrar</Link>
                 </Button>
               </>
             )}
 
             <Button
-              variant="ghost"
-              size="sm"
+              variant="outline"
               onClick={() => setIsCartOpen(true)}
               className="relative flex items-center space-x-2"
             >
               <ShoppingCart className="h-4 w-4" />
               <span>Carrinho</span>
               {state.itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-accent text-accent-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center font-semibold animate-pulse">
+                <span className="absolute -top-1 -right-1 bg-accent text-accent-foreground text-xs rounded-full h-5 w-5 flex items-center justify-center font-semibold">
                   {state.itemCount}
                 </span>
               )}
             </Button>
 
-            <Button asChild className="bg-primary hover:bg-primary/90">
-              <Link href="/cursos">Ver Todos os Cursos</Link>
-            </Button>
           </div>
 
           <Button
             variant="ghost"
-            size="sm"
-            className="md:hidden"
+            size="icon"
+            className="ml-auto xl:hidden md:ml-0"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label={isMenuOpen ? "Fechar menu" : "Abrir menu"}
+            aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
         </div>
 
         {isMenuOpen && (
-          <div className="md:hidden border-t bg-background">
+          <div className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t bg-background xl:hidden">
             <nav className="container mx-auto px-4 py-4 space-y-4">
-              <Link
-                href="/"
-                className="block text-sm font-medium hover:text-primary transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Início
-              </Link>
-              <Link
-                href="/cursos"
-                className="block text-sm font-medium hover:text-primary transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Cursos
-              </Link>
-              <Link
-                href="/cursos-presenciais"
-                className="block text-sm font-medium hover:text-primary transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Cursos Presenciais
-              </Link>
-              <Link
-                href="/cursos-mensais"
-                className="block text-sm font-medium hover:text-primary transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Cursos Mensais
-              </Link>
-              <Link
-                href="/ebooks"
-                className="block text-sm font-medium hover:text-primary transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                eBooks
-              </Link>
-              <Link
-                href="/lives"
-                className="block text-sm font-medium hover:text-primary transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Conteúdo Gratuito
-              </Link>
-              <Link
-                href="/quem-somos"
-                className="block text-sm font-medium hover:text-primary transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Quem Somos
-              </Link>
-              <Link
-                href="/contato"
-                className="block text-sm font-medium hover:text-primary transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                Contato
-              </Link>
+              <BuscaCursos className="md:hidden" />
+              {MENU.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="block py-1.5 text-lg font-semibold hover:text-primary"
+                  onClick={() => setIsMenuOpen(false)}
+                >
+                  {item.nome}
+                </Link>
+              ))}
 
-              <div className="pt-4 border-t space-y-3">
+              <div className="space-y-3 border-t pt-4 md:hidden">
                 {user ? (
                   <>
                     <div className="flex items-center space-x-3 px-3 py-2 bg-accent/10 rounded-md">
@@ -312,7 +287,7 @@ export function Header() {
                   <>
                     <Button variant="outline" asChild className="w-full bg-transparent">
                       <Link href="/login" onClick={() => setIsMenuOpen(false)}>
-                        Login
+                        Entrar
                       </Link>
                     </Button>
                     <Button asChild className="w-full bg-accent hover:bg-accent/90 text-accent-foreground">
@@ -341,11 +316,6 @@ export function Header() {
                 </Button>
               </div>
 
-              <Button asChild className="w-full bg-primary hover:bg-primary/90">
-                <Link href="/cursos" onClick={() => setIsMenuOpen(false)}>
-                  Ver Todos os Cursos
-                </Link>
-              </Button>
             </nav>
           </div>
         )}

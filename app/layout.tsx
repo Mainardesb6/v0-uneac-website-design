@@ -1,28 +1,23 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, JetBrains_Mono } from "next/font/google"
+import { Libre_Franklin } from "next/font/google"
 import { AnalyticsConsentida } from "@/components/analytics-consentida"
-import { Suspense } from "react"
 import { CartProvider } from "@/lib/cart-context"
 import { AuthProvider } from "@/lib/auth-context"
 import { OrdersProvider } from "@/lib/orders-context"
 import { Toaster } from "@/components/toaster"
 import { CookieBanner } from "@/components/cookie-banner"
+import { JsonLd } from "@/components/json-ld"
+import { ldOrganizacao } from "@/lib/seo"
+import { SITE_URL } from "@/lib/site"
 import "./globals.css"
 
-const inter = Inter({
+// Da mesma família de letra do logo da UNEAC.
+const franklin = Libre_Franklin({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-franklin",
   display: "swap",
 })
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
-  display: "swap",
-})
-
-const SITE_URL = "https://www.cursosuneac.com.br"
 
 const TITULO_PADRAO = "Cursos de Extensão Online com Certificado | UNEAC"
 const DESCRICAO_PADRAO =
@@ -40,10 +35,8 @@ export const metadata: Metadata = {
   },
   description: DESCRICAO_PADRAO,
   applicationName: "UNEAC",
-  // Evita que www e não-www sejam tratados como conteúdo duplicado.
-  alternates: {
-    canonical: "/",
-  },
+  // O canonical fica em cada página (ver lib/seo.ts). Aqui, todas herdariam
+  // o da home e o Google as trataria como cópias dela.
   openGraph: {
     type: "website",
     locale: "pt_BR",
@@ -84,11 +77,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body className={`font-sans ${inter.variable} ${jetbrainsMono.variable}`}>
+      <body className={`font-sans ${franklin.variable}`}>
+        <JsonLd dados={ldOrganizacao} />
         <AuthProvider>
           <OrdersProvider>
             <CartProvider>
-              <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
+              {/* Sem <Suspense> aqui: com ele o Next envia a página como 200 antes de
+                  saber se é redirecionamento, e o Google não vê o 308. */}
+              {children}
               <Toaster />
               <CookieBanner />
             </CartProvider>

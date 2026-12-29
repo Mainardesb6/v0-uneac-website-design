@@ -3,7 +3,6 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Play, Clock, Users } from "lucide-react"
-import { Badge } from "@/components/ui/badge"
 
 type Live = {
   id: string
@@ -20,56 +19,56 @@ const lives: Live[] = [
     title: "Práticas Educ. Inclusivas: Estratégias para a Comunicação, Educação de Surdos e Ensino Natural",
     date: "03/11/2025",
     views: "1,9 mil",
-    thumbnail: "https://img.youtube.com/vi/lM7MJIFqVGs/maxresdefault.jpg",
-    youtubeUrl: "https://www.youtube.com/embed/lM7MJIFqVGs",
+    thumbnail: "https://img.youtube.com/vi/lM7MJIFqVGs/hqdefault.jpg",
+    youtubeUrl: "https://www.youtube-nocookie.com/embed/lM7MJIFqVGs",
   },
   {
     id: "j9pWqjjDkgc",
     title: "Diálogos Inclusivos: acessibilidade curricular, autismo e altas habilidades/superdotação em foco",
     date: "02/10/2025",
     views: "2,6 mil",
-    thumbnail: "https://img.youtube.com/vi/j9pWqjjDkgc/maxresdefault.jpg",
-    youtubeUrl: "https://www.youtube.com/embed/j9pWqjjDkgc",
+    thumbnail: "https://img.youtube.com/vi/j9pWqjjDkgc/hqdefault.jpg",
+    youtubeUrl: "https://www.youtube-nocookie.com/embed/j9pWqjjDkgc",
   },
   {
     id: "JhdmX3tfpjU",
     title: "Congresso Multidisciplinar de Educação: da Neurodiversidade às Inteligências Artificiais",
     date: "01/09/2025",
     views: "2,8 mil",
-    thumbnail: "https://img.youtube.com/vi/JhdmX3tfpjU/maxresdefault.jpg",
-    youtubeUrl: "https://www.youtube.com/embed/JhdmX3tfpjU",
+    thumbnail: "https://img.youtube.com/vi/JhdmX3tfpjU/hqdefault.jpg",
+    youtubeUrl: "https://www.youtube-nocookie.com/embed/JhdmX3tfpjU",
   },
   {
     id: "EV2OtdNv_VY",
     title: "Workshop sobre Neurociência, DV e Alfabetização significativa: (re)descobrindo possibilidades",
     date: "01/08/2025",
     views: "2,3 mil",
-    thumbnail: "https://img.youtube.com/vi/EV2OtdNv_VY/maxresdefault.jpg",
-    youtubeUrl: "https://www.youtube.com/embed/EV2OtdNv_VY",
+    thumbnail: "https://img.youtube.com/vi/EV2OtdNv_VY/hqdefault.jpg",
+    youtubeUrl: "https://www.youtube-nocookie.com/embed/EV2OtdNv_VY",
   },
   {
     id: "_NMXP6RCg4U",
     title: 'Encontro Nacional - "Diálogos sobre Inclusão"',
     date: "01/07/2025",
     views: "4 mil",
-    thumbnail: "https://img.youtube.com/vi/_NMXP6RCg4U/maxresdefault.jpg",
-    youtubeUrl: "https://www.youtube.com/embed/_NMXP6RCg4U",
+    thumbnail: "https://img.youtube.com/vi/_NMXP6RCg4U/hqdefault.jpg",
+    youtubeUrl: "https://www.youtube-nocookie.com/embed/_NMXP6RCg4U",
   },
   {
     id: "TAM4eGo2CPc",
     title: "Congresso Inovar na Educação: Currículos Acessíveis, Planej. Ped. e Avaliação Neuropsicopedagógica",
     date: "02/06/2025",
     views: "2,2 mil",
-    thumbnail: "https://img.youtube.com/vi/TAM4eGo2CPc/maxresdefault.jpg",
-    youtubeUrl: "https://www.youtube.com/embed/TAM4eGo2CPc",
+    thumbnail: "https://img.youtube.com/vi/TAM4eGo2CPc/hqdefault.jpg",
+    youtubeUrl: "https://www.youtube-nocookie.com/embed/TAM4eGo2CPc",
   },
   {
     id: "mOYXHfEzu9k",
     title: "Simpósio Práticas Educativas Inclusiva: AH/superdotação, ABA e competências socioemocionais",
     date: "01/05/2025",
     views: "3,2 mil",
-    thumbnail: "https://img.youtube.com/vi/mOYXHfEzu9k/maxresdefault.jpg",
-    youtubeUrl: "https://www.youtube.com/embed/mOYXHfEzu9k",
+    thumbnail: "https://img.youtube.com/vi/mOYXHfEzu9k/hqdefault.jpg",
+    youtubeUrl: "https://www.youtube-nocookie.com/embed/mOYXHfEzu9k",
   },
 ]
 
@@ -80,7 +79,7 @@ export function LivesList() {
   const filteredLives = lives.filter((live) => {
     if (filter === "recent") return lives.indexOf(live) < 3
     if (filter === "popular") {
-      const viewCount = Number.parseInt(live.views.replace(/[^\d]/g, ""))
+      const viewCount = Number.parseFloat(live.views.replace(",", ".")) * (live.views.includes("mil") ? 1000 : 1)
       return viewCount >= 2500
     }
     return true
@@ -88,18 +87,8 @@ export function LivesList() {
 
   return (
     <section className="container mx-auto px-4 py-12">
-      <div className="text-center mb-8">
-        <Badge variant="outline" className="mb-4 text-base px-4 py-2">
-          Conteúdo Gratuito
-        </Badge>
-        <h2 className="text-3xl font-bold mb-4">Todas as Nossas Lives</h2>
-        <p className="text-muted-foreground max-w-2xl mx-auto">
-          Selecione e assista qualquer live disponível em nosso acervo
-        </p>
-      </div>
-
       {/* Filters */}
-      <div className="flex flex-wrap gap-3 mb-8 justify-center">
+      <div className="flex flex-wrap gap-3 mb-8">
         <Button
           variant={filter === "all" ? "default" : "outline"}
           onClick={() => setFilter("all")}
@@ -125,8 +114,8 @@ export function LivesList() {
 
       {/* Video Player - Featured Live */}
       {selectedLive && (
-        <div className="mb-12 max-w-5xl mx-auto">
-          <div className="bg-card rounded-lg overflow-hidden shadow-lg border">
+        <div className="mb-12 max-w-5xl">
+          <div className="bg-card rounded-lg overflow-hidden border">
             <div className="aspect-video">
               <iframe
                 src={selectedLive.youtubeUrl}
@@ -157,7 +146,7 @@ export function LivesList() {
         {filteredLives.map((live) => (
           <div
             key={live.id}
-            className="bg-card rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 border group cursor-pointer"
+            className="bg-card rounded-lg overflow-hidden border transition-colors hover:border-marca group cursor-pointer"
             onClick={() => setSelectedLive(live)}
           >
             <div className="relative aspect-video overflow-hidden bg-muted">
@@ -174,9 +163,11 @@ export function LivesList() {
               </div>
             </div>
             <div className="p-4">
-              <h3 className="font-semibold text-base mb-3 line-clamp-2 text-balance group-hover:text-primary transition-colors">
-                {live.title}
-              </h3>
+              <h2 className="mb-3 text-base font-bold leading-snug">
+                <button type="button" className="text-left group-hover:text-primary">
+                  {live.title}
+                </button>
+              </h2>
               <div className="flex flex-wrap gap-3 text-xs text-muted-foreground">
                 <div className="flex items-center gap-1">
                   <Clock className="h-3 w-3" />
@@ -193,14 +184,14 @@ export function LivesList() {
       </div>
 
       {/* CTA Section */}
-      <div className="mt-16 text-center max-w-2xl mx-auto">
-        <div className="bg-accent/10 rounded-lg p-8 border border-accent/20">
-          <h3 className="text-2xl font-bold mb-3">Não perca nossas próximas lives!</h3>
-          <p className="text-muted-foreground mb-6">
+      <div className="mt-16">
+        <div className="rounded-xl bg-nevoa p-8 sm:p-10">
+          <h3 className="text-2xl font-bold mb-3">Avisamos quando tiver aula nova</h3>
+          <p className="max-w-xl text-muted-foreground mb-6">
             Inscreva-se no nosso canal do YouTube e ative o sininho para receber notificações de todas as nossas
             transmissões ao vivo.
           </p>
-          <Button asChild size="lg" className="bg-[#FF0000] hover:bg-[#CC0000] text-white">
+          <Button asChild size="lg" className="bg-[#CC0000] hover:bg-[#a30000] text-white">
             <a href="https://www.youtube.com/@cursosuneac2618" target="_blank" rel="noopener noreferrer">
               <Play className="mr-2 h-5 w-5" />
               Inscrever-se no YouTube

@@ -351,7 +351,7 @@ A partir das perspectivas de ampliação do estudo de povos africanos pelo curr�
   },
   {
     id: 15,
-    title: "LIBRAS: Características Básicas",
+    title: "Libras: características básicas",
     category: "Libras",
     duration: "40-100 horas",
     modality: "Online",
@@ -431,7 +431,7 @@ A partir das perspectivas de ampliação do estudo de povos africanos pelo curr�
   },
   {
     id: 17,
-    title: "A SEQUÊNCIA DIDÁTICA COMO METODOLOGIA PARA AS AULAS DE LÍNGUA PORTUGUESA",
+    title: "A sequência didática como metodologia para as aulas de Língua Portuguesa",
     category: "Letras",
     duration: "40-100 horas",
     modality: "Online",
@@ -517,7 +517,7 @@ A partir das perspectivas de ampliação do estudo de povos africanos pelo curr�
   },
   {
     id: 19,
-    title: "A COMUNICAÇÃO EM LÍNGUA BRASILEIRA DE SINAIS: FISIOTERAPEUTA E PACIENTE SURDO",
+    title: "A comunicação em Língua Brasileira de Sinais: fisioterapeuta e paciente surdo",
     category: "Saúde",
     duration: "40-100 horas",
     modality: "Online",
@@ -728,7 +728,7 @@ Benefícios do curso:
   },
   {
     id: 23,
-    title: "O ENSINO DE FILOSOFIA COMO CRIAÇÃO DE CONCEITOS EM DELEUZE E A EXPERIÊNCIA FILOSÓFICA",
+    title: "O ensino de Filosofia como criação de conceitos em Deleuze e a experiência filosófica",
     category: "Educação",
     duration: "40-100 horas",
     modality: "Online",
@@ -756,7 +756,7 @@ Benefícios do curso:
   },
   {
     id: 24,
-    title: "GÊNERO, SEXUALIDADES E IDENTIDADES: UMA PROPOSTA DE INCLUSÃO NA EDUCAÇÃO",
+    title: "Gênero, sexualidades e identidades: uma proposta de inclusão na educação",
     category: "Educação",
     duration: "40-100 horas",
     modality: "Online",
@@ -784,7 +784,7 @@ Benefícios do curso:
   },
   {
     id: 25,
-    title: "ESTADO LAICO NO BRASIL: LIMITES E POSSIBILIDADES",
+    title: "Estado laico no Brasil: limites e possibilidades",
     category: "Educação",
     duration: "40-100 horas",
     modality: "Online",
@@ -1415,7 +1415,7 @@ Benefícios do curso:
   },
   {
     id: 46,
-    title: "Contextualização Histórica e legal Da Educação Especial",
+    title: "Contextualização histórica e legal da Educação Especial",
     category: "Educação Especial",
     duration: "40-100 horas",
     modality: "Online",
@@ -1718,7 +1718,7 @@ Benefícios do curso:
   },
   {
     id: 57,
-    title: "O funcionamento do cérebro AUTISTA",
+    title: "O funcionamento do cérebro autista",
     category: "Educação Especial",
     duration: "40-100 horas",
     modality: "Online",
@@ -1747,7 +1747,7 @@ Benefícios do curso:
   },
   {
     id: 58,
-    title: "Célestin FREINET",
+    title: "Célestin Freinet",
     category: "Educação",
     duration: "40-100 horas",
     modality: "Online",
@@ -1835,7 +1835,7 @@ Benefícios do curso:
   },
   {
     id: 61,
-    title: "COORDENAÇÃO PEDAGÓGICA NA ESCOLA DA INFÂNCIA",
+    title: "Coordenação pedagógica na escola da infância",
     category: "Educação",
     duration: "40-100 horas",
     modality: "Online",
@@ -2110,7 +2110,7 @@ Benefícios do curso:
   },
   {
     id: 70,
-    title: "ENRIQUECIMENTO curricular para estudantes com ALTAS HABILIDADES/SUPERDOTAÇÃO",
+    title: "Enriquecimento curricular para estudantes com altas habilidades/superdotação",
     category: "Educação Especial",
     duration: "40-100 horas",
     modality: "Online",
@@ -2318,7 +2318,7 @@ Benefícios do curso:
   },
   {
     id: 77,
-    title: "TDAH e DISLEXIA: identificação, instrumentos, intervenção e flexibilização curricular na prática",
+    title: "TDAH e dislexia: identificação, instrumentos, intervenção e flexibilização curricular na prática",
     category: "Educação Especial",
     duration: "40-100 horas",
     modality: "Online",
@@ -2648,7 +2648,7 @@ Benefícios do curso:
   },
   {
     id: 88,
-    title: "ALTAS HABILIDADES/SUPERDOTAÇÃO: da identificação às estratégias e atendimento no contexto escolar",
+    title: "Altas habilidades/superdotação: da identificação às estratégias e atendimento no contexto escolar",
     category: "Educação Especial",
     duration: "40-100 horas",
     modality: "Online",

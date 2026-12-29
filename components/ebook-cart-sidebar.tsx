@@ -65,7 +65,7 @@ export function EbookCartSidebar() {
     : 100
 
   return (
-    <Card className="sticky top-24 border-2 border-primary/20 bg-gradient-to-b from-background to-muted/30">
+    <Card className="sticky top-24 border-2">
       <CardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2 text-lg">

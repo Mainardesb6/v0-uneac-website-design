@@ -19,8 +19,8 @@ export function EbookCard({ ebook }: EbookCardProps) {
   return (
     <Card 
       className={cn(
-        "group overflow-hidden transition-all duration-300 cursor-pointer hover:shadow-lg",
-        selected && "ring-2 ring-primary shadow-lg"
+        "group overflow-hidden gap-0 py-0 transition-colors cursor-pointer hover:border-marca",
+        selected && "ring-2 ring-primary"
       )}
       onClick={() => toggleEbook(ebook)}
     >
@@ -29,7 +29,7 @@ export function EbookCard({ ebook }: EbookCardProps) {
           src={ebook.image}
           alt={ebook.title}
           fill
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-cover"
           sizes="(max-width: 768px) 100vw, 50vw"
         />
         <div 

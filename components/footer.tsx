@@ -1,120 +1,117 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Instagram, Facebook, Youtube, MapPin, Mail } from "lucide-react"
+import { Facebook, Instagram, Youtube } from "lucide-react"
 import { CookiePreferencesLink } from "@/components/cookie-banner"
+import { AREAS_COM_CURSOS } from "@/lib/areas"
+import { CONTATO, FACULDADE, REDES, linkWhatsApp } from "@/lib/site"
+
+const INSTITUCIONAL = [
+  { nome: "Quem somos", href: "/quem-somos" },
+  { nome: "Nossa equipe", href: "/nossa-equipe" },
+  { nome: "Cursos presenciais", href: "/cursos-presenciais" },
+  { nome: "Turmas do mês", href: "/cursos-mensais" },
+  { nome: "eBooks", href: "/ebooks" },
+  { nome: "Aulas gratuitas", href: "/lives" },
+  { nome: "Contato", href: "/contato" },
+]
+
+const SOCIAIS = [
+  { nome: "Instagram", href: REDES.instagram, Icone: Instagram },
+  { nome: "Facebook", href: REDES.facebook, Icone: Facebook },
+  { nome: "YouTube", href: REDES.youtube, Icone: Youtube },
+]
+
+const linkClasse = "text-white/85 underline-offset-4 hover:text-white hover:underline"
 
 export function Footer() {
   return (
-    <footer className="bg-muted/30 border-t">
-      <div className="container mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          {/* Column 1: Logo and Address */}
-          <div className="space-y-4">
-            <Link href="/" className="inline-block">
-              {/* Estava apontando para uma URL do lh3.googleusercontent.com:
-                  link externo fora do nosso controle, que some se a foto for
-                  removida do perfil do Google. Agora usa o arquivo local, o
-                  mesmo do cabeçalho. */}
-              <Image src="/images/uneac-logo.jpg" alt="UNEAC" width={120} height={40} className="h-10 w-auto" />
-            </Link>
-            <div className="flex items-start space-x-2">
-              <MapPin className="h-4 w-4 text-primary mt-1 flex-shrink-0" />
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Avenida Getúlio Vargas, 785 - Centro, Jacarezinho - PR
-              </p>
-            </div>
-            <p className="text-xs text-muted-foreground">CNPJ: 19.993.130/0001-09</p>
-          </div>
-
-          {/* Column 2: Contact */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-foreground">Contato</h3>
-            <div className="space-y-2">
-              <div className="flex items-center space-x-2">
-                <svg className="h-4 w-4 text-primary" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
-                </svg>
-                <span className="text-sm text-muted-foreground">WhatsApp: (43) 99643-0458</span>
-              </div>
-              <div className="flex items-center space-x-2">
-                <Mail className="h-4 w-4 text-primary" />
-                <span className="text-sm text-muted-foreground">cursosjacarezinho@gmail.com</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Column 3: Quick Links */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-foreground">Links Rápidos</h3>
-            <nav className="flex flex-col space-y-2">
-              <Link href="/quem-somos" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                Quem Somos
-              </Link>
-              <Link href="/nossa-equipe" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                Nossa Equipe
-              </Link>
-              <Link href="/cursos" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                Cursos
-              </Link>
-              <Link href="/contato" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                Contato
-              </Link>
-              <Link
-                href="/politica-privacidade"
-                className="text-sm text-muted-foreground hover:text-primary transition-colors"
-              >
-                Política de Privacidade
-              </Link>
-              <Link href="/termos-uso" className="text-sm text-muted-foreground hover:text-primary transition-colors">
-                Termos de Uso
-              </Link>
-              {/* Pela LGPD o consentimento tem de ser revogável a qualquer momento;
-                  este link devolve a escolha ao visitante. */}
-              <CookiePreferencesLink className="text-sm text-left text-muted-foreground hover:text-primary transition-colors" />
-            </nav>
-          </div>
-
-          {/* Column 4: Social Media */}
-          <div className="space-y-4">
-            <h3 className="font-semibold text-foreground">Redes Sociais</h3>
-            <div className="flex space-x-4">
-              <Link
-                href="https://www.instagram.com/uneacuneac/"
+    <footer className="bg-noite text-white">
+      <div className="container mx-auto grid gap-10 px-4 py-14 md:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
+        <div>
+          <Link href="/" className="inline-block rounded-lg bg-white p-3">
+            <Image src="/images/uneac-logo.jpg" alt="UNEAC, página inicial" width={150} height={80} className="h-12 w-auto" />
+          </Link>
+          <p className="mt-5 max-w-xs leading-relaxed text-white/85">
+            Cursos de extensão com certificado emitido pela {FACULDADE}.
+          </p>
+          <div className="mt-5 flex gap-3">
+            {SOCIAIS.map(({ nome, href, Icone }) => (
+              <a
+                key={nome}
+                href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Instagram"
+                aria-label={nome}
+                className="flex size-11 items-center justify-center rounded-full border border-white/30 transition-colors hover:border-marca hover:bg-marca hover:text-noite"
               >
-                <Instagram className="h-5 w-5" />
-              </Link>
-              <Link
-                href="https://www.facebook.com/p/Cursos-UNEAC-100057184131567/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5" />
-              </Link>
-              <Link
-                href="https://www.youtube.com/channel/UCeuG7xAJmEFRFFCegvqkgnw/videos"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="YouTube"
-              >
-                <Youtube className="h-5 w-5" />
-              </Link>
-            </div>
-            <p className="text-xs text-muted-foreground leading-relaxed">
-              Siga-nos nas redes sociais para ficar por dentro das novidades e cursos gratuitos!
-            </p>
+                <Icone className="size-5" />
+              </a>
+            ))}
           </div>
         </div>
 
-        {/* Copyright */}
-        <div className="mt-8 pt-8 border-t text-center">
-          <p className="text-sm text-muted-foreground">© 2025 Cursos UNEAC. Todos os direitos reservados.</p>
+        <nav aria-label="Áreas">
+          <h2 className="text-lg font-bold tracking-normal">Cursos por área</h2>
+          <ul className="mt-4 space-y-2.5">
+            {AREAS_COM_CURSOS.map((area) => (
+              <li key={area.slug}>
+                <Link href={`/categoria/${area.slug}`} className={linkClasse}>
+                  {area.nome}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Institucional">
+          <h2 className="text-lg font-bold tracking-normal">A UNEAC</h2>
+          <ul className="mt-4 space-y-2.5">
+            {INSTITUCIONAL.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={linkClasse}>
+                  {item.nome}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="text-lg font-bold tracking-normal">Fale com a gente</h2>
+          <address className="mt-4 space-y-2.5 not-italic text-white/85">
+            <p>
+              <a href={linkWhatsApp()} target="_blank" rel="noopener noreferrer" className={linkClasse}>
+                WhatsApp {CONTATO.whatsapp}
+              </a>
+            </p>
+            <p>
+              <a href={`mailto:${CONTATO.email}`} className={linkClasse}>
+                {CONTATO.email}
+              </a>
+            </p>
+            <p>
+              {CONTATO.rua}, {CONTATO.bairro}
+              <br />
+              {CONTATO.cidade}, {CONTATO.uf}
+            </p>
+          </address>
+        </div>
+      </div>
+
+      <div className="border-t border-white/15">
+        <div className="container mx-auto flex flex-col gap-3 px-4 py-6 text-sm text-white/75 md:flex-row md:justify-between md:pr-52">
+          <p>
+            © {new Date().getFullYear()} UNEAC. CNPJ {CONTATO.cnpj}
+          </p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/politica-privacidade" className={linkClasse}>
+              Política de Privacidade
+            </Link>
+            <Link href="/termos-uso" className={linkClasse}>
+              Termos de Uso
+            </Link>
+            <CookiePreferencesLink className={linkClasse} />
+          </div>
         </div>
       </div>
     </footer>

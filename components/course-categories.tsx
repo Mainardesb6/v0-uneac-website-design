@@ -1,108 +1,41 @@
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { GraduationCap, Heart, BookOpen, Users, Landmark, Brain, Scale, Hand, Leaf } from "lucide-react"
+import { Simbolo } from "@/components/marca/simbolo"
+import { AREAS_COM_CURSOS } from "@/lib/areas"
+import { cn } from "@/lib/utils"
 
-const categories = [
-  {
-    title: "Educação Especial",
-    description: "Especialização em atendimento educacional especializado e inclusão",
-    icon: Users,
-    href: "/categoria/educacao-especial",
-  },
-  {
-    title: "Educação",
-    description: "Formação pedagógica e metodologias de ensino modernas",
-    icon: GraduationCap,
-    href: "/categoria/educacao",
-  },
-  {
-    title: "Saúde",
-    description: "Especialização em diversas áreas da saúde e bem-estar",
-    icon: Heart,
-    href: "/categoria/saude",
-  },
-  {
-    title: "Letras",
-    description: "Aprofundamento em linguística, literatura e ensino de idiomas",
-    icon: BookOpen,
-    href: "/categoria/letras",
-  },
-  {
-    title: "História",
-    description: "Estudos históricos, patrimônio cultural e ensino de história",
-    icon: Landmark,
-    href: "/categoria/historia",
-  },
-  {
-    title: "Filosofia",
-    description: "Pensamento crítico, ética e fundamentos filosóficos",
-    icon: Brain,
-    href: "/categoria/filosofia",
-  },
-  {
-    title: "Direito",
-    description: "Formação jurídica e especialização em áreas do direito",
-    icon: Scale,
-    href: "/categoria/direito",
-  },
-  {
-    title: "Libras",
-    description: "Língua Brasileira de Sinais e comunicação inclusiva",
-    icon: Hand,
-    href: "/categoria/libras",
-  },
-  {
-    title: "Educação Ambiental",
-    description: "Sustentabilidade, meio ambiente e consciência ecológica",
-    icon: Leaf,
-    href: "/categoria/educacao-ambiental",
-  },
-]
-
+/** Índice por área. As duas maiores ocupam mais espaço porque são quase todo o catálogo. */
 export function CourseCategories() {
   return (
-    <section className="py-16 bg-background">
+    <section className="py-16 md:py-20">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 text-balance">
-            Navegue por Área de Conhecimento
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
-            Escolha a área que mais se alinha com seus objetivos profissionais e acadêmicos
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {categories.map((category) => {
-            const IconComponent = category.icon
-            return (
-              <Card
-                key={category.title}
-                className="group hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border-border/50"
+        <h2 className="text-3xl font-extrabold md:text-4xl">Escolha pela sua área</h2>
+        <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-6">
+          {AREAS_COM_CURSOS.map((area, i) => (
+            <li key={area.slug} className={i < 2 ? "col-span-2 lg:col-span-3" : "lg:col-span-1"}>
+              <Link
+                href={`/categoria/${area.slug}`}
+                className={cn(
+                  "group relative flex h-full flex-col justify-end overflow-hidden rounded-xl p-5 outline-none focus-visible:ring-[3px] focus-visible:ring-ring focus-visible:ring-offset-2",
+                  i < 2 ? "min-h-48 sm:p-7" : "min-h-36",
+                )}
+                style={{ backgroundColor: area.cor, color: area.texto }}
               >
-                <CardHeader className="text-center pb-4">
-                  <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                    <IconComponent className="h-8 w-8 text-primary" />
-                  </div>
-                  <CardTitle className="text-xl font-semibold text-foreground">{category.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="text-center space-y-4">
-                  <CardDescription className="text-muted-foreground leading-relaxed">
-                    {category.description}
-                  </CardDescription>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="w-full group-hover:bg-primary group-hover:text-primary-foreground transition-colors bg-transparent"
-                  >
-                    <Link href={category.href}>Ver Cursos</Link>
-                  </Button>
-                </CardContent>
-              </Card>
-            )
-          })}
-        </div>
+                <Simbolo
+                  className={cn(
+                    "absolute w-auto opacity-[0.16] motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:rotate-45",
+                    i < 2 ? "-right-6 -top-24 h-96" : "-right-10 -top-16 h-52",
+                  )}
+                />
+                <span className={cn("relative font-extrabold leading-tight", i < 2 ? "text-3xl" : "text-lg")}>
+                  {area.nome}
+                </span>
+                <span className="relative mt-1 font-medium">
+                  {area.total} {area.total === 1 ? "curso" : "cursos"}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
