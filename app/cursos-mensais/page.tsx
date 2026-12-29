@@ -1,25 +1,26 @@
+import type { Metadata } from "next"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
+import { PageHeader } from "@/components/page-header"
 import { MonthlyCourses } from "@/components/monthly-courses"
+import { metadados } from "@/lib/seo"
+
+export const metadata: Metadata = metadados({
+  titulo: "Turmas do mês: cursos ao vivo com certificado",
+  descricao:
+    "Cursos da UNEAC com data marcada e certificado emitido pela Faculdade Dom Bosco de Cornélio Procópio. Veja a programação e garanta sua vaga pelo WhatsApp.",
+  caminho: "/cursos-mensais",
+})
 
 export default function CursosMensaisPage() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <div className="bg-gradient-to-br from-primary/10 via-primary/5 to-background py-16">
-          <div className="container mx-auto px-4">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground text-center mb-4">Cursos Mensais</h1>
-            <p className="text-lg text-muted-foreground text-center max-w-3xl mx-auto mb-2">
-              Cursos especiais com datas programadas, com certificado emitido por instituição de ensino superior
-              credenciada pelo MEC e pensados para enriquecer sua formação!
-            </p>
-            <p className="text-sm text-muted-foreground text-center">
-              Entre em contato pelo WhatsApp para garantir sua vaga
-            </p>
-          </div>
-        </div>
+        <PageHeader titulo="Turmas do mês">
+          <p>Cursos com data marcada e certificado. As inscrições são feitas pelo WhatsApp.</p>
+        </PageHeader>
         <MonthlyCourses />
       </main>
       <Footer />

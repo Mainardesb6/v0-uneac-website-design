@@ -50,7 +50,7 @@ const nextConfig = {
               "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
               "font-src 'self' https://fonts.gstatic.com data:",
               "img-src 'self' data: blob: https:",
-              "frame-src https://www.instagram.com https://*.instagram.com https://accounts.google.com",
+              "frame-src https://www.youtube-nocookie.com https://www.instagram.com https://*.instagram.com https://accounts.google.com",
               "connect-src 'self' https://vhxaoltfqetnfahqqmdl.supabase.co https://*.supabase.co",
               "form-action 'self'",
               "frame-ancestors 'none'",

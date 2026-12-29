@@ -1,30 +1,31 @@
+import type { Metadata } from "next"
 import { Header } from "@/components/header"
+import { PageHeader } from "@/components/page-header"
 import { Footer } from "@/components/footer"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
+import { metadados } from "@/lib/seo"
 
-export const metadata = {
-  title: "Política de Privacidade",
-  description:
-    "Como a UNEAC coleta, usa e protege seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (LGPD).",
-}
+export const metadata: Metadata = metadados({
+  titulo: "Política de Privacidade",
+  descricao:
+    "Como a UNEAC coleta, usa e protege os seus dados pessoais, de acordo com a LGPD.",
+  caminho: "/politica-privacidade",
+})
 
 export default function PoliticaPrivacidadePage() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       <main className="flex-1">
-        <section className="bg-muted/30 py-16">
-          <div className="container mx-auto px-4 text-center">
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">Política de Privacidade</h1>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">Última atualização: dezembro de 2026</p>
-          </div>
-        </section>
+        <PageHeader titulo="Política de Privacidade">
+          <p>Última atualização: dezembro de 2026</p>
+        </PageHeader>
 
         <section className="py-16">
           <div className="container mx-auto px-4">
-            <div className="max-w-4xl mx-auto prose prose-gray">
+            <div className="max-w-3xl">
               <h2 className="text-2xl font-bold text-foreground mb-4">1. Introdução</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
+              <p className="leading-relaxed mb-6">
                 A UNEAC - União Educacional e Administrativa de Cursos (CNPJ: 19.993.130/0001-09) está comprometida com
                 a proteção da privacidade e dos dados pessoais de seus usuários. Esta Política de Privacidade descreve
                 como coletamos, usamos, armazenamos e protegemos suas informações pessoais em conformidade com a Lei
@@ -32,7 +33,7 @@ export default function PoliticaPrivacidadePage() {
               </p>
 
               <h2 className="text-2xl font-bold text-foreground mb-4">2. Dados Coletados</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
+              <p className="leading-relaxed mb-4">
                 Coletamos somente o necessário para criar sua conta e registrar seus pedidos:
               </p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-4">
@@ -58,7 +59,7 @@ export default function PoliticaPrivacidadePage() {
               </ul>
 
               <h2 className="text-2xl font-bold text-foreground mb-4">3. Dados que não coletamos</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
+              <p className="leading-relaxed mb-6">
                 Para que não haja dúvida: este site <strong>não coleta dados de pagamento</strong>. Não há meio de
                 pagamento integrado ao site, e nenhum número de cartão, conta ou chave Pix passa por nossos servidores —
                 o pagamento é combinado diretamente com nossa equipe por WhatsApp. Também não pedimos RG, data de
@@ -66,7 +67,7 @@ export default function PoliticaPrivacidadePage() {
               </p>
 
               <h2 className="text-2xl font-bold text-foreground mb-4">4. Finalidade e base legal</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
+              <p className="leading-relaxed mb-4">
                 A LGPD exige que todo tratamento tenha uma base legal. As nossas são estas:
               </p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-6">
@@ -90,7 +91,7 @@ export default function PoliticaPrivacidadePage() {
               </ul>
 
               <h2 className="text-2xl font-bold text-foreground mb-4">5. Compartilhamento de Dados</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
+              <p className="leading-relaxed mb-4">
                 Não vendemos, alugamos nem cedemos seus dados pessoais para fins comerciais. Eles são compartilhados
                 apenas com quem é necessário para o site funcionar:
               </p>
@@ -117,7 +118,7 @@ export default function PoliticaPrivacidadePage() {
                   <strong>Autoridades públicas</strong> — quando houver requisição legal ou ordem judicial.
                 </li>
               </ul>
-              <p className="text-muted-foreground leading-relaxed mb-6">
+              <p className="leading-relaxed mb-6">
                 <strong>Transferência internacional:</strong> Supabase, Vercel, Google e Meta operam servidores fora do
                 Brasil, principalmente nos Estados Unidos. Isso significa que seus dados podem ser processados no
                 exterior, nos termos dos arts. 33 e seguintes da LGPD, sempre sujeitos às cláusulas contratuais de
@@ -125,7 +126,7 @@ export default function PoliticaPrivacidadePage() {
               </p>
 
               <h2 className="text-2xl font-bold text-foreground mb-4">6. Segurança dos Dados</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
+              <p className="leading-relaxed mb-6">
                 Adotamos medidas técnicas e organizacionais para proteger seus dados contra acesso não autorizado,
                 perda, destruição ou alteração. O tráfego do site é criptografado (HTTPS), as senhas são armazenadas
                 apenas como hash, o acesso aos dados é restrito por políticas de permissão no banco e o painel
@@ -133,7 +134,7 @@ export default function PoliticaPrivacidadePage() {
               </p>
 
               <h2 className="text-2xl font-bold text-foreground mb-4">7. Cookies</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">
+              <p className="leading-relaxed mb-4">
                 Usamos duas categorias de cookies e tecnologias semelhantes:
               </p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-4">
@@ -146,14 +147,14 @@ export default function PoliticaPrivacidadePage() {
                   que grava cookies da Meta no seu navegador. Só são carregados depois do seu &ldquo;Aceitar&rdquo;.
                 </li>
               </ul>
-              <p className="text-muted-foreground leading-relaxed mb-6">
+              <p className="leading-relaxed mb-6">
                 Recusar os opcionais não limita nenhuma funcionalidade do site: você continua navegando, comprando e
                 acessando sua conta normalmente. Para mudar sua escolha depois, use o link{" "}
                 <strong>Preferências de cookies</strong> no rodapé de qualquer página.
               </p>
 
               <h2 className="text-2xl font-bold text-foreground mb-4">8. Seus Direitos</h2>
-              <p className="text-muted-foreground leading-relaxed mb-4">De acordo com a LGPD, você tem direito a:</p>
+              <p className="leading-relaxed mb-4">De acordo com a LGPD, você tem direito a:</p>
               <ul className="list-disc pl-6 text-muted-foreground space-y-2 mb-4">
                 <li>Confirmar a existência de tratamento de dados</li>
                 <li>Acessar seus dados pessoais</li>
@@ -164,14 +165,14 @@ export default function PoliticaPrivacidadePage() {
                 <li>Ser informado sobre com quem compartilhamos seus dados</li>
                 <li>Opor-se a tratamento feito com base em legítimo interesse</li>
               </ul>
-              <p className="text-muted-foreground leading-relaxed mb-6">
+              <p className="leading-relaxed mb-6">
                 Você pode consultar os dados da sua conta e o histórico de pedidos na página{" "}
                 <strong>Minha Conta</strong>. Para corrigir, excluir ou receber uma cópia desses dados, use os contatos
                 do item 11 — respondemos em até 15 dias.
               </p>
 
               <h2 className="text-2xl font-bold text-foreground mb-4">9. Retenção de Dados</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
+              <p className="leading-relaxed mb-6">
                 Mantemos os dados da sua conta enquanto ela existir. Os registros de matrícula e certificação são
                 guardados pelo prazo exigido pela legislação educacional, mesmo após o encerramento da conta, porque
                 sustentam a validade do certificado emitido. Pedidos de exclusão são atendidos no que a lei permitir
@@ -179,13 +180,13 @@ export default function PoliticaPrivacidadePage() {
               </p>
 
               <h2 className="text-2xl font-bold text-foreground mb-4">10. Alterações nesta Política</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
+              <p className="leading-relaxed mb-6">
                 Podemos atualizar esta Política de Privacidade periodicamente. A data da última revisão aparece no topo
                 desta página, e mudanças significativas serão comunicadas por e-mail ou por aviso no site.
               </p>
 
               <h2 className="text-2xl font-bold text-foreground mb-4">11. Contato</h2>
-              <p className="text-muted-foreground leading-relaxed mb-6">
+              <p className="leading-relaxed mb-6">
                 Para exercer seus direitos ou esclarecer dúvidas sobre esta política, fale com o Encarregado pelo
                 Tratamento de Dados Pessoais (DPO) da UNEAC:
               </p>

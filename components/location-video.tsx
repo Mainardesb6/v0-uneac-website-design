@@ -1,40 +1,41 @@
-import { MapPin } from "lucide-react"
+import { ExternalLink, MapPin } from "lucide-react"
+import { CONTATO } from "@/lib/site"
 
+const MAPA = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `UNEAC, ${CONTATO.rua}, ${CONTATO.cidade} - ${CONTATO.uf}`,
+)}`
+
+/**
+ * Sede. O vídeo abre no Instagram em vez de ser embutido: o embed gravava
+ * cookies da Meta antes do consentimento e pesava no carregamento da home.
+ */
 export function LocationVideo() {
   return (
-    <section className="py-16 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="max-w-4xl mx-auto">
-          <div className="text-center mb-8">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-primary/10 rounded-full mb-4">
-              <MapPin className="h-4 w-4 text-primary" />
-              <span className="text-sm font-medium text-primary">Nossa Localização</span>
-            </div>
-            <h2 className="text-3xl md:text-4xl font-bold text-foreground mb-4 text-balance">Visite Nossa Sede</h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto text-pretty">
-              Estamos localizados no coração de Jacarezinho, Paraná. Venha nos conhecer!
-            </p>
-          </div>
-
-          <div className="aspect-[9/16] md:aspect-video max-w-md md:max-w-full mx-auto rounded-lg overflow-hidden shadow-lg">
-            <iframe
-              src="https://www.instagram.com/reel/DOJ65majxzw/embed"
-              className="w-full h-full"
-              frameBorder="0"
-              scrolling="no"
-              allowFullScreen
-              title="Localização UNEAC"
-            />
-          </div>
-
-          <div className="mt-8 text-center">
-            <p className="text-muted-foreground mb-2">
-              <strong>Endereço:</strong> Avenida Getúlio Vargas, 785 - Centro, Jacarezinho - PR
-            </p>
-            <p className="text-sm text-muted-foreground">Entre em contato conosco pelo WhatsApp: (43) 99643-0458</p>
-          </div>
-        </div>
+    <div>
+      <h2 className="text-3xl font-extrabold">Uma escola com endereço</h2>
+      <p className="mt-4 text-lg leading-relaxed text-white/90">
+        A UNEAC nasceu em 2015, em {CONTATO.cidade}, no Paraná, e já atendeu mais de 10 mil alunos.
+      </p>
+      <address className="mt-5 flex gap-3 not-italic">
+        <MapPin className="mt-0.5 size-5 shrink-0 text-marca" aria-hidden="true" />
+        <span>
+          {CONTATO.rua}, {CONTATO.bairro}, {CONTATO.cidade}, {CONTATO.uf}
+        </span>
+      </address>
+      <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3 font-semibold">
+        <a href={MAPA} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-sol">
+          Ver no mapa
+        </a>
+        <a
+          href="https://www.instagram.com/reel/DOJ65majxzw/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-1.5 underline underline-offset-4 hover:text-sol"
+        >
+          Conhecer a sede em vídeo
+          <ExternalLink className="size-4" aria-hidden="true" />
+        </a>
       </div>
-    </section>
+    </div>
   )
 }

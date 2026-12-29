@@ -1,261 +1,286 @@
 "use client"
 
-import Image from "next/image"
 import { useState } from "react"
+import { Award, Check, Clock, GraduationCap, Monitor, ShoppingCart } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
-import { Clock, Monitor, CheckCircle, ShoppingCart, Award, TrendingUp, BookOpen, Briefcase } from "lucide-react"
+import { CertificadoModelo } from "@/components/certificado-modelo"
+import { CourseImage } from "@/components/course-image"
+import { Duvidas } from "@/components/duvidas"
+import { WhatsAppIcon } from "@/components/marca/whatsapp-icon"
+import { Trilha } from "@/components/page-header"
 import { useCart } from "@/lib/cart-context"
 import { useToast } from "@/hooks/use-toast"
+import { areaDoCurso } from "@/lib/areas"
+import { cargasHorarias, nomeCurto, urlDoCurso } from "@/lib/course-links"
+import type { Course } from "@/lib/courses-data"
 import { formatBRL } from "@/lib/format"
+import { FACULDADE, linkWhatsApp } from "@/lib/site"
 
-interface HourOption {
-  hours: number
-  price: number
-  installments?: string
-}
+type OpcaoHoras = NonNullable<Course["hourOptions"]>[number]
 
-interface Course {
-  id: number
-  title: string
-  category: string
-  duration: string
-  modality: string
-  price: string
-  totalPrice: string
-  image: string
-  description: string
-  targetAudience: string[]
-  curriculum: {
-    module: string
-    topics: string[]
-  }[]
-  instructor?: string
-  hourOptions?: HourOption[]
-}
-
-interface CourseDetailProps {
-  course: Course
-}
-
-const defaultHourOptions: HourOption[] = [
+const OPCOES_PADRAO: OpcaoHoras[] = [
   { hours: 40, price: 95 },
   { hours: 80, price: 155 },
   { hours: 100, price: 185 },
 ]
 
-export function CourseDetail({ course }: CourseDetailProps) {
-  // Use course-specific hour options if available, otherwise use defaults
-  const hourOptions = course.hourOptions && course.hourOptions.length > 0 ? course.hourOptions : defaultHourOptions
-  const [selectedHours, setSelectedHours] = useState(hourOptions[0])
+const SECOES = [
+  { id: "sobre", nome: "Sobre o curso" },
+  { id: "conteudo", nome: "O que você vai estudar" },
+  { id: "certificado", nome: "Certificado" },
+  { id: "duvidas", nome: "Dúvidas" },
+]
+
+const USOS_DO_CERTIFICADO = [
+  "Progressão de carreira",
+  "Horas complementares",
+  "Adicional de qualificação",
+  "Licença capacitação",
+  "Valorização do currículo",
+]
+
+export function CourseDetail({ course }: { course: Course }) {
+  const opcoes = course.hourOptions?.length ? course.hourOptions : OPCOES_PADRAO
+  const [escolha, setEscolha] = useState(opcoes[0])
   const { dispatch } = useCart()
   const { toast } = useToast()
 
-  const handleAddToCart = () => {
-    const cartItem = {
-      id: `${course.id}-${selectedHours.hours}`,
-      courseId: course.id.toString(),
-      title: course.title,
-      hours: selectedHours.hours,
-      price: selectedHours.price,
-      category: course.category,
-    }
+  const area = areaDoCurso(course)
+  const whatsapp = linkWhatsApp(
+    `Olá! Quero me matricular no curso "${course.title}", com certificado de ${escolha.hours} horas (${formatBRL(escolha.price)}). Vi no site da UNEAC.`,
+  )
 
-    dispatch({ type: "ADD_ITEM", payload: cartItem })
-
+  const adicionarAoCarrinho = () => {
+    dispatch({
+      type: "ADD_ITEM",
+      payload: {
+        id: `${course.id}-${escolha.hours}`,
+        courseId: course.id.toString(),
+        title: course.title,
+        hours: escolha.hours,
+        price: escolha.price,
+        category: course.category,
+      },
+    })
     toast({
-      title: "Curso adicionado ao carrinho!",
-      description: `${course.title} (${selectedHours.hours}h) foi adicionado ao seu carrinho.`,
+      title: "Curso adicionado ao carrinho",
+      description: `${course.title} (${escolha.hours} horas).`,
     })
   }
 
+  const fatos = [
+    { Icone: Clock, nome: "Carga horária", valor: cargasHorarias(course) },
+    { Icone: Monitor, nome: "Modalidade", valor: "Online, no seu ritmo" },
+    ...(course.instructor ? [{ Icone: GraduationCap, nome: "Quem ensina", valor: course.instructor }] : []),
+    { Icone: Award, nome: "Certificado", valor: FACULDADE },
+  ]
+
   return (
-    <div className="container mx-auto px-4 py-8">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Left Column - Sticky Sidebar */}
-        <div className="lg:col-span-1">
-          <div className="sticky top-24 space-y-6">
-            <Card className="border-primary/20">
-              <CardHeader className="text-center">
-                <Badge variant="secondary" className="w-fit mx-auto mb-2">
-                  {course.category}
-                </Badge>
-                <CardTitle className="text-xl font-bold text-balance">{course.title}</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                {/* Only show hour selection if there are multiple options */}
-                {hourOptions.length > 1 ? (
-                  <div className="space-y-4">
-                    <h3 className="font-semibold text-sm">Escolha a Carga Horária do seu Certificado</h3>
-                    <div className="space-y-2">
-                      {hourOptions.map((option) => (
+    <div className="relative">
+      {/* Faixa na cor da área, atrás do título e da imagem. */}
+      <div
+        className="absolute inset-x-0 top-0 h-[26rem] lg:h-[30rem]"
+        style={{ background: `linear-gradient(to bottom, color-mix(in srgb, ${area.cor} 26%, white), white)` }}
+        aria-hidden="true"
+      />
+
+      <div className="container relative mx-auto px-4 pb-16 pt-7 lg:pb-24">
+        <Trilha
+          passos={[
+            { nome: "Cursos", caminho: "/cursos" },
+            { nome: course.category, caminho: area.slug ? `/categoria/${area.slug}` : "/cursos" },
+            { nome: nomeCurto(course), caminho: urlDoCurso(course) },
+          ]}
+        />
+
+        <div className="mt-8 grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,1fr)_25rem]">
+          <header className="lg:col-start-1 lg:row-start-1">
+            <p className="text-lg font-semibold text-primary">Curso online com certificado</p>
+            <h1 className="mt-2 text-[2.125rem] font-extrabold leading-[1.08] sm:text-5xl">{course.title}</h1>
+
+            <dl className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+              {fatos.map(({ Icone, nome, valor }) => (
+                <div key={nome} className="flex gap-3.5">
+                  <span
+                    className="flex size-11 shrink-0 items-center justify-center rounded-lg"
+                    style={{ backgroundColor: area.cor, color: area.texto }}
+                    aria-hidden="true"
+                  >
+                    <Icone className="size-5" />
+                  </span>
+                  <div>
+                    <dt className="text-sm text-muted-foreground">{nome}</dt>
+                    <dd className="font-semibold leading-snug">{valor}</dd>
+                  </div>
+                </div>
+              ))}
+            </dl>
+          </header>
+
+          {/* Cartão de matrícula: acompanha a rolagem no computador. */}
+          <aside className="lg:col-start-2 lg:row-span-2 lg:row-start-1" aria-label="Matrícula">
+            <div
+              id="matricula"
+              className="overflow-hidden rounded-xl bg-card shadow-[0_24px_60px_-24px_rgb(11_42_60/0.45)] ring-1 ring-noite/10 lg:sticky lg:top-24"
+            >
+              <div className="relative aspect-[16/9] bg-muted">
+                <CourseImage course={course} sizes="(max-width: 1024px) 100vw, 400px" priority />
+              </div>
+
+              <div className="p-6">
+                <p className="flex items-baseline gap-2">
+                  <strong className="text-4xl font-extrabold tabular-nums tracking-tight">
+                    {formatBRL(escolha.price)}
+                  </strong>
+                </p>
+                {escolha.installments && (
+                  <p className="mt-1 text-muted-foreground">ou {escolha.installments}</p>
+                )}
+
+                {opcoes.length > 1 ? (
+                  <fieldset className="mt-5">
+                    <legend className="font-semibold">Horas no certificado</legend>
+                    <div className="mt-2.5 grid grid-cols-3 gap-2">
+                      {opcoes.map((opcao) => (
                         <label
-                          key={option.hours}
-                          className={`flex items-center justify-between p-3 border rounded-lg cursor-pointer transition-colors ${
-                            selectedHours.hours === option.hours
-                              ? "border-primary bg-primary/5"
-                              : "border-border hover:border-primary/50"
-                          }`}
+                          key={opcao.hours}
+                          className="cursor-pointer rounded-lg border-2 border-border px-2 py-2.5 text-center transition-colors hover:border-marca has-[:checked]:border-primary has-[:checked]:bg-nevoa has-[:focus-visible]:ring-[3px] has-[:focus-visible]:ring-ring"
                         >
-                          <div className="flex items-center space-x-3">
-                            <input
-                              type="radio"
-                              name="hours"
-                              value={option.hours}
-                              checked={selectedHours.hours === option.hours}
-                              onChange={() => setSelectedHours(option)}
-                              className="text-primary focus:ring-primary"
-                            />
-                            <span className="text-sm font-medium">{option.hours} horas</span>
-                          </div>
-                          <span className="text-sm font-semibold text-primary">{formatBRL(option.price)}</span>
+                          <input
+                            type="radio"
+                            name="horas"
+                            value={opcao.hours}
+                            checked={escolha.hours === opcao.hours}
+                            onChange={() => setEscolha(opcao)}
+                            className="sr-only"
+                          />
+                          <span className="block text-lg font-extrabold tabular-nums">{opcao.hours} h</span>
+                          <span className="block text-sm tabular-nums text-muted-foreground">
+                            {formatBRL(opcao.price).replace(",00", "")}
+                          </span>
                         </label>
                       ))}
                     </div>
-                  </div>
-                ) : null}
-
-                <div className="text-center space-y-2 pt-4 border-t">
-                  <div className="text-2xl font-bold text-primary">{formatBRL(selectedHours.price)}</div>
-                  <div className="text-sm text-muted-foreground">Certificado de {selectedHours.hours} horas</div>
-                </div>
+                  </fieldset>
+                ) : (
+                  <p className="mt-4 font-semibold">Certificado de {escolha.hours} horas</p>
+                )}
 
                 <Button
-                  onClick={handleAddToCart}
-                  className="w-full bg-accent hover:bg-accent/90 text-accent-foreground font-semibold py-6 text-lg flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transition-all"
+                  asChild
+                  className="mt-5 h-14 w-full bg-whatsapp text-base text-white hover:bg-[#075e35] sm:text-lg"
                 >
-                  <ShoppingCart className="h-5 w-5" />
-                  <span>Garanta Sua Vaga Agora</span>
+                  <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                    <WhatsAppIcon className="size-6" />
+                    Matricular pelo WhatsApp
+                  </a>
+                </Button>
+                <Button variant="ghost" onClick={adicionarAoCarrinho} className="mt-2 h-11 w-full text-primary">
+                  <ShoppingCart />
+                  Adicionar ao carrinho
                 </Button>
 
-                {/* Course Info */}
-                <div className="space-y-3 pt-4 border-t">
-                  <div className="flex items-center space-x-3">
-                    <Clock className="h-5 w-5 text-primary flex-shrink-0" />
-                    <span className="text-sm">
-                      <strong>Carga Horária:</strong> {selectedHours.hours} horas
-                    </span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <Monitor className="h-5 w-5 text-primary flex-shrink-0" />
-                    <span className="text-sm">
-                      <strong>Modalidade:</strong> Online - Estude em qualquer lugar e conclua no seu ritmo
-                    </span>
-                  </div>
-                  <div className="flex items-center space-x-3">
-                    <Award className="h-5 w-5 text-primary flex-shrink-0" />
-                    <span className="text-sm">
-                      <strong>Certificado:</strong> Emitido pela Faculdade Dom Bosco (Instituição de Ensino Superior
-                      credenciada pelo MEC)
-                    </span>
-                  </div>
-                </div>
-
-                <div className="bg-muted/50 rounded-lg p-4 space-y-3">
-                  <h4 className="font-semibold text-sm text-foreground">Benefícios do Curso:</h4>
-                  <div className="space-y-2">
-                    <div className="flex items-center space-x-2">
-                      <TrendingUp className="h-4 w-4 text-primary flex-shrink-0" />
-                      <span className="text-xs text-muted-foreground">Progressão de carreira</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Briefcase className="h-4 w-4 text-primary flex-shrink-0" />
-                      <span className="text-xs text-muted-foreground">Adicional de qualificação</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <Award className="h-4 w-4 text-primary flex-shrink-0" />
-                      <span className="text-xs text-muted-foreground">Licença capacitação</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <CheckCircle className="h-4 w-4 text-primary flex-shrink-0" />
-                      <span className="text-xs text-muted-foreground">Valorização do currículo</span>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <BookOpen className="h-4 w-4 text-primary flex-shrink-0" />
-                      <span className="text-xs text-muted-foreground">Horas complementares</span>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
-
-        {/* Right Column - Course Content */}
-        <div className="lg:col-span-2 space-y-8">
-          {/* Course Image */}
-          <div className="relative aspect-square overflow-hidden rounded-lg bg-muted/20">
-            <Image
-              src={course.image || "/placeholder.svg"}
-              alt={course.title}
-              fill
-              sizes="(max-width: 1024px) 100vw, 66vw"
-              priority
-              className="object-contain"
-            />
-          </div>
-
-          {/* About the Course */}
-          <section>
-            <h2 className="text-2xl font-bold mb-4">Sobre o Curso</h2>
-            <div className="prose prose-gray max-w-none">
-              {course.description.split("\n\n").map((paragraph, index) => (
-                <p key={index} className="text-muted-foreground leading-relaxed mb-4">
-                  {paragraph.trim()}
+                <p className="mt-4 border-t pt-4 text-sm leading-relaxed text-muted-foreground">
+                  Você combina o pagamento com a nossa equipe no WhatsApp e recebe o conteúdo do curso por lá.
                 </p>
-              ))}
+              </div>
             </div>
-          </section>
+          </aside>
 
-          {/* Instructor Section */}
-          {course.instructor && (
-            <section>
-              <h2 className="text-2xl font-bold mb-4">Professor(a)</h2>
-              <Card className="bg-muted/30">
-                <CardContent className="p-6">
-                  <p className="text-muted-foreground leading-relaxed">{course.instructor}</p>
-                </CardContent>
-              </Card>
+          <div className="min-w-0 lg:col-start-1 lg:row-start-2">
+            <nav
+              aria-label="Nesta página"
+              className="sticky top-[4.5rem] z-20 -mx-4 overflow-x-auto border-b bg-background px-4 lg:mx-0 lg:px-0"
+            >
+              <ul className="flex gap-6">
+                {SECOES.map((s) => (
+                  <li key={s.id}>
+                    <a
+                      href={`#${s.id}`}
+                      className="block whitespace-nowrap border-b-[3px] border-transparent py-4 font-semibold hover:border-marca hover:text-primary"
+                    >
+                      {s.nome}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+
+            <section id="sobre" className="scroll-mt-36 pt-10">
+              <h2 className="text-3xl font-extrabold">Sobre o curso</h2>
+              <div className="mt-5 max-w-[68ch] space-y-4 text-[1.0625rem] leading-relaxed">
+                {course.description.split("\n\n").map((paragrafo, i) => (
+                  <p key={i}>{paragrafo.trim()}</p>
+                ))}
+              </div>
+
+              <h3 className="mt-8 text-xl font-bold">Para quem é</h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {course.targetAudience.map((publico) => (
+                  <li key={publico} className="rounded-lg bg-nevoa px-3.5 py-2 font-medium">
+                    {publico}
+                  </li>
+                ))}
+              </ul>
             </section>
-          )}
 
-          {/* Curriculum */}
-          <section>
-            <h2 className="text-2xl font-bold mb-4">Conteúdo Programático</h2>
-            <Accordion type="single" collapsible className="w-full">
-              {course.curriculum.map((module, index) => (
-                <AccordionItem key={index} value={`module-${index}`}>
-                  <AccordionTrigger className="text-left font-semibold">{module.module}</AccordionTrigger>
-                  <AccordionContent>
-                    <ul className="space-y-2">
-                      {module.topics.map((topic, topicIndex) => (
-                        <li key={topicIndex} className="flex items-start space-x-2">
-                          <CheckCircle className="h-4 w-4 text-primary mt-0.5 flex-shrink-0" />
-                          <span className="text-sm text-muted-foreground">{topic}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </section>
-
-          {/* Target Audience */}
-          <section>
-            <h2 className="text-2xl font-bold mb-4">Público-Alvo</h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {course.targetAudience.map((audience, index) => (
-                <div key={index} className="flex items-center space-x-2">
-                  <CheckCircle className="h-4 w-4 text-primary" />
-                  <span className="text-muted-foreground">{audience}</span>
+            <section id="conteudo" className="scroll-mt-36 pt-14">
+              <h2 className="text-3xl font-extrabold">O que você vai estudar</h2>
+              {course.curriculum.map((modulo) => (
+                <div key={modulo.module} className="mt-5">
+                  {course.curriculum.length > 1 && <h3 className="text-xl font-bold">{modulo.module}</h3>}
+                  <ul className="mt-3 grid gap-x-10 sm:grid-cols-2">
+                    {modulo.topics.map((topico) => (
+                      <li key={topico} className="flex gap-3 border-b py-3.5 leading-snug">
+                        <Check className="mt-0.5 size-5 shrink-0 text-primary" strokeWidth={3} aria-hidden="true" />
+                        {topico}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
-            </div>
-          </section>
+            </section>
+
+            <section id="certificado" className="scroll-mt-36 pt-14">
+              <h2 className="text-3xl font-extrabold">Seu certificado</h2>
+              <p className="mt-4 max-w-[65ch] text-[1.0625rem] leading-relaxed">
+                Emitido pela {FACULDADE}, instituição de ensino superior credenciada pelo MEC. É digital e vale em todo
+                o Brasil.
+              </p>
+              <div className="mt-7 rounded-xl bg-nevoa p-5 sm:p-9">
+                <CertificadoModelo curso={course.title} horas={escolha.hours} />
+              </div>
+              <h3 className="mt-8 text-xl font-bold">Onde usar</h3>
+              <ul className="mt-3 grid gap-x-10 gap-y-2.5 sm:grid-cols-2">
+                {USOS_DO_CERTIFICADO.map((uso) => (
+                  <li key={uso} className="flex gap-3">
+                    <Check className="mt-0.5 size-5 shrink-0 text-primary" strokeWidth={3} aria-hidden="true" />
+                    {uso}
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <section id="duvidas" className="scroll-mt-36 pt-14">
+              <h2 className="mb-5 text-3xl font-extrabold">Dúvidas frequentes</h2>
+              <Duvidas />
+            </section>
+          </div>
         </div>
+      </div>
+
+      {/* No celular, preço e matrícula ficam sempre à mão. */}
+      <div className="sticky bottom-0 z-30 flex items-center justify-between gap-4 border-t bg-background px-4 py-3 lg:hidden">
+        <a href="#matricula" className="leading-tight">
+          <strong className="block text-xl font-extrabold tabular-nums">{formatBRL(escolha.price)}</strong>
+          <span className="text-sm text-primary underline underline-offset-2">{escolha.hours} horas</span>
+        </a>
+        <Button asChild className="h-12 bg-whatsapp px-5 text-base text-white hover:bg-[#075e35]">
+          <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon className="size-5" />
+            Matricular
+          </a>
+        </Button>
       </div>
     </div>
   )

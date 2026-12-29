@@ -47,7 +47,7 @@ export function MonthlyCourses() {
   }, [])
 
   const handleWhatsAppClick = (message: string) => {
-    const phoneNumber = "5543996430458" // TODO: Replace with actual UNEAC WhatsApp number
+    const phoneNumber = "5543996430458"
     const encodedMessage = encodeURIComponent(message)
     window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, "_blank")
   }
@@ -81,7 +81,8 @@ export function MonthlyCourses() {
       <div className="container mx-auto px-4 py-12">
         <Card>
           <CardContent className="py-12 text-center">
-            <p className="text-muted-foreground">Nenhum curso mensal disponível no momento.</p>
+            <p className="text-lg font-semibold">A próxima programação ainda não foi publicada.</p>
+            <p className="mt-2 text-muted-foreground">Fale com a gente no WhatsApp para saber das próximas turmas.</p>
           </CardContent>
         </Card>
       </div>
@@ -112,7 +113,7 @@ export function MonthlyCourses() {
 
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 mb-12">
         {courses.map((course, index) => (
-          <Card key={course.id} className="flex flex-col hover:shadow-lg transition-shadow">
+          <Card key={course.id} className="flex flex-col">
             <CardHeader>
               <div className="flex items-start justify-between gap-2 mb-2">
                 <Badge variant="outline" className="shrink-0">
@@ -150,7 +151,7 @@ export function MonthlyCourses() {
 
       <div className="mt-8 text-center">
         <p className="text-sm text-muted-foreground">
-          ✨ Certificado emitido por instituição de ensino superior credenciada pelo MEC
+          Certificado emitido por instituição de ensino superior credenciada pelo MEC
         </p>
       </div>
     </div>

@@ -71,7 +71,7 @@ export function InstagramVideoPlayer({ videoUrl }: InstagramVideoPlayerProps) {
     return (
       <Card className="overflow-hidden">
         <CardContent className="p-0">
-          <div className="flex min-h-[400px] md:min-h-[600px] flex-col items-center justify-center gap-4 bg-gradient-to-br from-primary/5 to-background p-8 text-center">
+          <div className="flex min-h-[400px] md:min-h-[600px] flex-col items-center justify-center gap-4 bg-nevoa p-8 text-center">
             <div className="rounded-full bg-primary/10 p-4">
               <Play className="h-8 w-8 text-primary" />
             </div>
@@ -100,7 +100,7 @@ export function InstagramVideoPlayer({ videoUrl }: InstagramVideoPlayerProps) {
   return (
     <Card className="overflow-hidden">
       <CardContent className="p-0">
-        <div className="relative bg-gradient-to-br from-primary/5 to-background">
+        <div className="relative bg-nevoa">
           <div className="absolute top-4 right-4 z-10 flex gap-2">
             <Button
               size="sm"

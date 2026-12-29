@@ -1,60 +1,72 @@
 import Image from "next/image"
 import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { GraduationCap, TrendingUp, Award } from "lucide-react"
+import { Search } from "lucide-react"
+import { Simbolo } from "@/components/marca/simbolo"
+import { FACULDADE } from "@/lib/site"
 
-export function HeroSection() {
+const BUSCAS = ["Autismo", "TDAH", "Alfabetização", "AEE", "Neurociência"]
+
+/** O anel do logo vira a moldura do retrato da diretora. */
+export function HeroSection({ totalCursos }: { totalCursos: number }) {
   return (
-    <section className="relative min-h-[600px] flex items-center justify-center overflow-hidden bg-gradient-to-br from-background to-muted">
-      <div className="absolute inset-0 z-0 opacity-5">
-        <Image
-            src="/images/uneac-logo.jpg"
-            alt=""
-            fill
-            sizes="100vw"
-            aria-hidden="true"
-            className="object-contain"
-          />
-      </div>
+    <section className="bg-gradient-to-b from-[#d4f0fc] to-background px-3 pt-4 sm:px-4 sm:pt-6">
+      <div className="container relative mx-auto overflow-hidden rounded-2xl bg-noite text-white">
+        <div className="grid items-center lg:grid-cols-[1.2fr_1fr]">
+          <div className="relative z-10 px-6 pt-10 sm:px-12 sm:pt-14 lg:py-20 lg:pr-0">
+            <h1 className="text-[2.375rem] font-extrabold leading-[1.04] sm:text-5xl xl:text-6xl">
+              Cursos online com certificado para quem ensina e cuida
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90">
+              {totalCursos} cursos de extensão para professores e profissionais da saúde, com certificado da {FACULDADE}
+              , credenciada pelo MEC.
+            </p>
 
-      <div className="container relative z-10 px-4 py-16 md:py-24">
-        <div className="mx-auto max-w-4xl text-center space-y-8">
-          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-2 text-sm font-medium text-primary">
-            <Award className="h-4 w-4" />
-            Mais de 10 mil alunos formados
+            <form action="/cursos" role="search" className="mt-8 flex max-w-xl gap-2 rounded-xl bg-white p-2">
+              <label className="flex min-w-0 flex-1 items-center gap-3 pl-3 text-noite">
+                <Search className="size-5 shrink-0 text-primary" aria-hidden="true" />
+                <span className="sr-only">Buscar cursos</span>
+                <input
+                  type="search"
+                  name="q"
+                  placeholder="O que você quer estudar?"
+                  className="h-12 w-full min-w-0 bg-transparent text-base outline-none placeholder:text-muted-foreground"
+                />
+              </label>
+              <button
+                type="submit"
+                className="h-12 shrink-0 rounded-lg bg-sol px-5 font-bold text-noite transition-colors hover:bg-[#ffd45c] sm:px-7"
+              >
+                Buscar
+              </button>
+            </form>
+
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+              {BUSCAS.map((termo) => (
+                <li key={termo}>
+                  <Link
+                    href={`/cursos?q=${encodeURIComponent(termo)}`}
+                    className="font-medium underline decoration-marca decoration-2 underline-offset-[6px] hover:text-sol"
+                  >
+                    {termo}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl lg:text-7xl text-balance">
-            Transforme Sua Carreira com Cursos de <span className="text-primary">Excelência</span>
-          </h1>
-
-          <p className="mx-auto max-w-2xl text-lg text-muted-foreground md:text-xl text-pretty">
-            Certificado emitido pela Faculdade Dom Bosco, instituição de ensino superior credenciada pelo MEC. Estude
-            no seu ritmo, de qualquer lugar, com professores mestres e doutores.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
-            <div className="flex items-center gap-2">
-              <GraduationCap className="h-5 w-5 text-primary" />
-              <span>Certificado por IES credenciada pelo MEC</span>
+          <div className="relative mx-auto mt-4 aspect-[432/614] w-[min(76vw,21rem)] lg:mt-0 lg:w-[23rem] xl:w-[26rem]">
+            {/* Mesmas medidas do anel do símbolo: centro em 215/306, raio interno 134. */}
+            <div className="absolute left-[17%] top-[26.5%] aspect-square w-[65.5%] overflow-hidden rounded-full bg-[#e6e6e6]">
+              <Image
+                src="/images/maria-rita-martins.png"
+                alt="Maria Rita Martins, diretora da UNEAC, de jaleco"
+                fill
+                priority
+                sizes="(max-width: 1024px) 50vw, 280px"
+                className="object-cover"
+              />
             </div>
-            <div className="flex items-center gap-2">
-              <TrendingUp className="h-5 w-5 text-primary" />
-              <span>Progressão de Carreira</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Award className="h-5 w-5 text-primary" />
-              <span>Horas Complementares</span>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-4 sm:flex-row sm:justify-center">
-            <Button asChild size="lg" className="text-base">
-              <Link href="/cursos">Encontre Seu Curso Agora</Link>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="text-base bg-transparent">
-              <Link href="/nossa-equipe">Conheça Nossa Equipe</Link>
-            </Button>
+            <Simbolo className="absolute inset-0 h-full w-full text-marca" />
           </div>
         </div>
       </div>

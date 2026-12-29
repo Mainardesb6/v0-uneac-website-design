@@ -2,8 +2,7 @@
 import { useState, type FormEvent } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Mail, Loader2, CheckCircle } from "lucide-react"
+import { Loader2, CheckCircle } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 
 export function Newsletter() {
@@ -41,68 +40,42 @@ export function Newsletter() {
   }
 
   return (
-    <section className="py-16 bg-background">
-      <div className="container mx-auto px-4">
-        <div className="max-w-2xl mx-auto">
-          <Card className="border-border/50 bg-card">
-            <CardHeader className="text-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-                <Mail className="h-8 w-8 text-primary" />
-              </div>
-              <CardTitle className="text-2xl md:text-3xl font-bold text-foreground text-balance">
-                Fique por Dentro das Novidades
-              </CardTitle>
-              <CardDescription className="text-lg text-muted-foreground text-pretty">
-                Cadastre seu e-mail e receba nossas promoções, lançamentos de cursos e notícias em primeira mão.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              {isSubmitted ? (
-                <div className="text-center py-4 space-y-3">
-                  <div className="flex justify-center">
-                    <CheckCircle className="h-12 w-12 text-green-500" />
-                  </div>
-                  <div className="text-green-600 font-semibold text-lg">Obrigado por se inscrever!</div>
-                  <p className="text-muted-foreground">Em breve você receberá nossas novidades.</p>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-3">
-                  {error && (
-                    <div className="text-sm text-red-600 text-center p-3 bg-red-50 rounded border border-red-200">
-                      {error}
-                    </div>
-                  )}
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <Input
-                      type="email"
-                      placeholder="Seu melhor e-mail"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      required
-                      disabled={isLoading}
-                      className="flex-1"
-                    />
-                    <Button
-                      type="submit"
-                      disabled={isLoading}
-                      className="bg-accent hover:bg-accent/90 text-accent-foreground font-semibold px-8"
-                    >
-                      {isLoading ? (
-                        <>
-                          <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                          Cadastrando...
-                        </>
-                      ) : (
-                        "Inscrever-se"
-                      )}
-                    </Button>
-                  </div>
-                </form>
-              )}
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </section>
+    <div>
+      <h2 className="text-3xl font-extrabold">Receba os próximos cursos</h2>
+      <p className="mt-4 text-lg leading-relaxed text-white/90">
+        Lançamentos, promoções e aulas gratuitas no seu e-mail.
+      </p>
+      {isSubmitted ? (
+        <p role="status" className="mt-6 flex items-center gap-2 text-lg font-semibold">
+          <CheckCircle className="size-6 text-sol" aria-hidden="true" />
+          E-mail cadastrado. Obrigado!
+        </p>
+      ) : (
+        <form onSubmit={handleSubmit} className="mt-6">
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <Input
+              type="email"
+              aria-label="Seu e-mail"
+              autoComplete="email"
+              placeholder="seu@email.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              disabled={isLoading}
+              className="h-12 flex-1 border-0 bg-white text-base text-noite"
+            />
+            <Button type="submit" size="lg" disabled={isLoading} className="bg-sol text-noite hover:bg-[#ffd45c]">
+              {isLoading && <Loader2 className="animate-spin" />}
+              {isLoading ? "Cadastrando" : "Cadastrar"}
+            </Button>
+          </div>
+          {error && (
+            <p role="alert" className="mt-3 font-medium text-sol">
+              {error}
+            </p>
+          )}
+        </form>
+      )}
+    </div>
   )
 }

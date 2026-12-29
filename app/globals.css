@@ -4,41 +4,47 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* UNEAC brand colors based on specifications */
-  --background: oklch(1 0 0); /* White background */
-  --foreground: oklch(0.2 0 0); /* Dark gray #333333 for text */
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0 0);
-  --primary: oklch(0.62 0.15 210); /* UNEAC Cyan Blue #00A9E0 */
-  --primary-foreground: oklch(1 0 0);
-  --secondary: oklch(0.96 0 0); /* Light gray */
-  --secondary-foreground: oklch(0.2 0 0);
-  --muted: oklch(0.96 0 0);
-  --muted-foreground: oklch(0.45 0 0);
-  /* Changed accent from yellow/orange to UNEAC blue for brand consistency */
-  --accent: oklch(0.62 0.15 210); /* UNEAC Cyan Blue #00A9E0 - matches primary */
-  --accent-foreground: oklch(1 0 0); /* White text for good contrast on blue */
+  /* Cores tiradas do logo: o ciano do anel e uma tinta azul-noite no lugar do
+     preto. O ciano puro não tem contraste para texto branco, então botões e
+     links usam a versão profunda (--primary). */
+  --marca: #00aeef;
+  --noite: #0b2a3c;
+  --sol: #ffc629;
+  --nevoa: #eef8fd;
+  --whatsapp: #0b7a45;
+  --background: #ffffff;
+  --foreground: #0b2a3c;
+  --card: #ffffff;
+  --card-foreground: #0b2a3c;
+  --popover: #ffffff;
+  --popover-foreground: #0b2a3c;
+  --primary: #00678f;
+  --primary-foreground: #ffffff;
+  --secondary: #eef8fd;
+  --secondary-foreground: #0b2a3c;
+  --muted: #f1f6f9;
+  --muted-foreground: #4b6372;
+  --accent: #00678f;
+  --accent-foreground: #ffffff;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.9 0 0);
-  --input: oklch(0.96 0 0);
-  --ring: oklch(0.62 0.15 210);
-  --chart-1: oklch(0.62 0.15 210);
-  --chart-2: oklch(0.75 0.15 85);
-  --chart-3: oklch(0.45 0 0);
-  --chart-4: oklch(0.6 0.1 200);
-  --chart-5: oklch(0.7 0.1 120);
-  --radius: 0.5rem;
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.2 0 0);
-  --sidebar-primary: oklch(0.62 0.15 210);
-  --sidebar-primary-foreground: oklch(1 0 0);
-  --sidebar-accent: oklch(0.96 0 0);
-  --sidebar-accent-foreground: oklch(0.2 0 0);
-  --sidebar-border: oklch(0.9 0 0);
-  --sidebar-ring: oklch(0.62 0.15 210);
+  --border: #d9e4ea;
+  --input: #c3d3dc;
+  --ring: #00aeef;
+  --chart-1: #00678f;
+  --chart-2: #ffc629;
+  --chart-3: #4b6372;
+  --chart-4: #00aeef;
+  --chart-5: #8dc63f;
+  --radius: 0.75rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #0b2a3c;
+  --sidebar-primary: #00678f;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #eef8fd;
+  --sidebar-accent-foreground: #0b2a3c;
+  --sidebar-border: #d9e4ea;
+  --sidebar-ring: #00aeef;
 }
 
 .dark {
@@ -73,9 +79,12 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-inter);
-  /* Updated to use jetbrains-mono variable instead of geist-mono */
-  --font-mono: var(--font-jetbrains-mono);
+  --font-sans: var(--font-franklin);
+  --color-marca: var(--marca);
+  --color-noite: var(--noite);
+  --color-sol: var(--sol);
+  --color-nevoa: var(--nevoa);
+  --color-whatsapp: var(--whatsapp);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -118,7 +127,24 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-padding-top: 6rem;
+  }
   body {
     @apply bg-background text-foreground font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  h1,
+  h2 {
+    letter-spacing: -0.022em;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 }

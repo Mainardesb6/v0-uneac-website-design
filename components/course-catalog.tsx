@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 import { CourseCard } from "@/components/course-card"
 import { courses } from "@/lib/courses-data"
-import { contemTodosOsTermos } from "@/lib/text"
+import { comSinonimos, contemTodosOsTermos } from "@/lib/text"
 
 const TODAS = "todas"
 
@@ -63,7 +63,7 @@ export function CourseCatalog() {
       // Busca no título, na descrição, na área e no nome do professor — alguém
       // pode procurar pelo autor ou por um tema citado só na ementa.
       const conteudo = [curso.title, curso.description, curso.category, curso.instructor ?? ""].join(" ")
-      return contemTodosOsTermos(conteudo, busca)
+      return contemTodosOsTermos(comSinonimos(conteudo), busca)
     })
   }, [busca, area])
 
@@ -93,15 +93,15 @@ export function CourseCatalog() {
     <section className="py-10">
       <div className="container mx-auto px-4">
         {/* Busca */}
-        <div className="relative mx-auto max-w-2xl">
+        <div className="relative max-w-2xl">
           <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
           <Input
             type="search"
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
-            placeholder="Buscar por tema, área ou professor..."
+            placeholder="Tema, área ou professor"
             aria-label="Buscar cursos"
-            className="h-14 rounded-full pl-12 pr-12 text-base shadow-sm"
+            className="h-14 rounded-xl bg-background pl-12 pr-12 text-base md:text-base"
           />
           {busca && (
             <button
@@ -177,7 +177,7 @@ export function CourseCatalog() {
             </Button>
           </div>
         ) : (
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {resultados.map((curso, index) => (
               <CourseCard key={curso.id} course={curso} index={index} />
             ))}
@@ -204,7 +204,7 @@ function FiltroArea({
       type="button"
       onClick={onClick}
       aria-pressed={ativo}
-      className={`flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm transition-colors ${
+      className={`flex shrink-0 items-center gap-2 rounded-lg border px-4 py-2.5 font-medium transition-colors ${
         ativo
           ? "border-primary bg-primary text-primary-foreground"
           : "border-border bg-background hover:border-primary/40 hover:bg-muted"

@@ -27,3 +27,24 @@ export function contemTodosOsTermos(conteudo: string, busca: string): boolean {
   if (termos.length === 0) return true
   return termos.every((termo) => alvo.includes(termo))
 }
+
+/**
+ * Siglas e nomes que as pessoas usam como sinônimos. Quem busca "autismo"
+ * também quer os cursos que só citam "TEA", e vice-versa.
+ */
+const SINONIMOS: [RegExp, string][] = [
+  [/\btea\b|autis/, "tea autismo autista"],
+  [/\btdah\b|hiperatividade/, "tdah hiperatividade deficit de atencao"],
+  [/\baee\b|atendimento educacional especializado/, "aee atendimento educacional especializado"],
+  [/\bpei\b|educacional individualizado/, "pei planejamento educacional individualizado"],
+  [/\bdua\b|desenho universal/, "dua desenho universal para a aprendizagem"],
+  [/\baba\b|analise do comportamento/, "aba analise do comportamento"],
+  [/superdotacao/, "altas habilidades superdotado"],
+  [/surdo|lingua brasileira de sinais/, "libras surdez"],
+]
+
+export function comSinonimos(conteudo: string): string {
+  const alvo = normalizar(conteudo)
+  const extras = SINONIMOS.filter(([padrao]) => padrao.test(alvo)).map(([, termos]) => termos)
+  return [conteudo, ...extras].join(" ")
+}
